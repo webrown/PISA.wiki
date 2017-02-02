@@ -12,8 +12,8 @@ _op{S}{cond} Vs Vd_
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs: source register  
-* Rd: destination register  
-* Vs: source vector register  
+* Rd: destination   
+* Vs: source vector  
 * Vd: destination vector register  
 * \#immd: immediate with 12 bits  
 
@@ -40,8 +40,8 @@ _op{S}{cond} Vs Vd_
 * cond: an optional condition  
 * Rs: source register  
 * Rd: destination register  
-* Vs: source vector register  
-* Vd: destination vector register  
+* Vs: source vector   
+* Vd: destination vector  
 * \#immd: immediate with 12 bits  
 
 ###Operation
@@ -68,9 +68,9 @@ _op{S}{cond} Vs Vd1 Vd2_
 * Rs: source register  
 * Rd1: destination register1 
 * Rd2: destination register2 
-* Vs: source vector register  
-* Vd1: destination vector register  
-* Vd2: destination vector register 
+* Vs: source vector  
+* Vd1: destination vector  
+* Vd2: destination vector2  
 * \#immd: immediate with 12 bits  
 
 ###Operation
@@ -83,8 +83,8 @@ If you want to save it as 32 bits, use DIV or MUL
 
 ***  
 
-#Logic Instructions 
-##ADD and SUB Instructions
+#Shift Instructions 
+##LSR, LSL, ROR and RRX Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
 _op{S}{cond} #imm12 Rd_  
@@ -93,7 +93,11 @@ _op{S}{cond} #imm12 Vd_
 _op{S}{cond} Vs Vd_  
 
 **where:**  
-* op: SUB or ADD  
+* op: ASR, LSR, LSL or ROR
+  + ASR: arithmetic shift right
+  + LSR: logical shift right
+  + LSL: logical shift left
+  + ROR: rotate right
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs: source register  
@@ -103,18 +107,14 @@ _op{S}{cond} Vs Vd_
 * \#immd: immediate with 12 bits  
 
 ###Operation
-Add or subtract source from destination and save to destination. 
+shift destination left or right by source and save to destination. 
 
 ###Restrictions  
 ###Condition Flags  
 ###Examples
 
-MUL 
-ASR
-LSR
-LSL
-ROR
-RRX
+
+
 
 Bitwise
 AND
