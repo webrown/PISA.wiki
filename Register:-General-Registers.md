@@ -1,9 +1,12 @@
 ##General Registers
+These registers will be used to support normal operations of other architecture.
+For details, please read Composition section of this article.
 
 ##Name Convention
 
+
 ##Composition
-* R0 : Zero register
+* R0(=RZ) : Zero register
   - Constant zero (read-only)
 * R1-R3 : argument/return registers(x3)
   - Arguments/return values of subroutine will be stored in this.
