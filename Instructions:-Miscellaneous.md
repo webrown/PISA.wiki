@@ -21,12 +21,11 @@ If the value in Vs[i] is not a proper index of Vd, that particular element of Vd
 ###Condition Flags  
 
 ###Examples
-    SEQ VC      ; Vector C now contains [0,1,2,3,4,5... 64]
-    ARR VA VC   ; ARRanges VA based on the indexes specified by VB.  This did nothing in this particular case.
-    CPY #0x2 A3 ; Set A3 to 0x2
-    MUL
-IN PROGRESS
-    ; Now 
+    SEQ VC      ; Vector C now contains [0,1,2,3,4,5... 63]
+    ARR VA  VC  ; ARRanges VA based on the indexes specified by VB.  This did nothing in this particular case.
+    MUL 0x2 VC  ; Vector C now contains [0,2,4,6,8,10...126]
+    ARR VA  VC  ; A0 is unchanged, A1 is replaced by whatever was in A2, A2 is replaced by whatever was in A4, and so on.
+                ; A32-A63 are also unchanged, as C32-C63 are greater than 63.
 
 ##MVD and MVU Instructions
 ###Syntax
