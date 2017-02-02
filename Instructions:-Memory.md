@@ -19,6 +19,9 @@
 ###Operation
 Copy values from source to destination.  Can also be used to load an immediate value into a destination.  If the source is a register and the destination is a vector, value in the register is written to every register of the vector.
 
+###Restrictions
+
+###Condition Flags
 
 ###Examples
     CPY #0x02 R3 ; R3 is set to 2
@@ -42,6 +45,10 @@ Copy values from source to destination.  Can also be used to load an immediate v
 ###Operation
 Load contents of memory address specified in source register into destination.
 
+###Restrictions
+
+###Condition Flags
+
 ###Examples
     CPY #0x03 A13 ; Copy 3 into A13 register
     LOD A13 A14   ; Copy whatever word is at address 0x03 into register A14
@@ -64,6 +71,9 @@ Load contents of memory address specified in source register into destination.
 ###Operation
 Store values at source into memory address specified in destination register.
 
+###Restrictions
+
+###Condition Flags
 ###Examples
     CPY #0x02A A42 ; Copy 0x02A into A42 register
     CPY #0x13A B52 ; Copy 0x13A into B42 register
