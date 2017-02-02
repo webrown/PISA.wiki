@@ -1,1 +1,20 @@
-Welcome to the ISAwesome wiki!
+##Welcome to the PISA(Parallel Instruction Set Architecture) wiki!
+
+Author: 
+Walter Brown, YoungKyun Lee
+
+Purpose:
+GPU-like CPU, we will have modified version of 32 ALU units to compute vector per one instruction.
+
+Von Newman Architecutre
+
+Word size: 32 bits or 4 bytes
+
+Endian: Big Endian (FIXED)
+
+
+Conventions:
+Memory accesses are in [brackets].  
+Immediate values have a # in front of them.  
+Vectors have a V in front of them.  The only vectors are A, B, C, and D.
+Anything else is a register.
