@@ -3,7 +3,22 @@ These registers will be used to support normal operations of other architecture.
 For details, please read Composition section of this article.
 
 ##Name Convention
+It is possible to represents any general register with RX form, where X equals to any integer inclusively between 0 to 15. 
 
+    R0 ; represents zero register.
+    R4 ; represents integer register.
+
+However, for some registers, it is recommended to use alias name.
+These are:
+ - Zero register
+ - Link register
+ - Stack register
+ - Base register
+ - Program counter
+
+    RZ ; represents zero register
+    LR ; link register
+    PC ; program counter
 
 ##Composition
 * R0(=RZ) : Zero register
