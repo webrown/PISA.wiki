@@ -9,7 +9,7 @@ It is possible to represents any general register with RX form, where X equals t
     R4 ; represents integer register.
 
 However, for some registers, it is recommended to use alias name.  
-These are:
+These are following:
  - Zero register
  - Link register
  - Stack register
