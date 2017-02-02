@@ -13,13 +13,20 @@ op{cond} Vs Vd
 Every register in Vd is set to the corresponding value at the index of Vd specified by Vs.  
 In C, this would look something like Vd[i] = Vd[Vs[i]] for each i.
 
+If the value in Vs[i] is not a proper index of Vd, that particular element of Vd will not be overwritten.
+
 ###Restrictions  
-Unspecified behavior when two elements are placed to the same index.
+
 
 ###Condition Flags  
 
 ###Examples
-    ARR VA VB ; ARRanges VA based on the indexes specified by VB
+    SEQ VC      ; Vector C now contains [0,1,2,3,4,5... 64]
+    ARR VA VC   ; ARRanges VA based on the indexes specified by VB.  This did nothing in this particular case.
+    CPY #0x2 A3 ; Set A3 to 0x2
+    MUL
+IN PROGRESS
+    ; Now 
 
 ##MVD and MVU Instructions
 ###Syntax
