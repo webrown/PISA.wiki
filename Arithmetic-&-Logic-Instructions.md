@@ -166,36 +166,29 @@ Bitwise operation(not) source and save to destination.
 ***  
 
 #Compare Instructions 
-##AND, OR, XOR, NAND or NOR Instructions
+##CMP or TST Instructions
 ###Syntax
-_op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm12 Rd_  
-_op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm12 Vd_  
-_op{S}{cond} Vs Vd_  
+_op{S}{cond} Rs1 Rs2_  
+_op{S}{cond} #imm12 Rs1_  
+_op{S}{cond} Rs1 Vs1_  
+_op{S}{cond} #imm12 Vs1_  
+_op{S}{cond} Vs1 Vs2_  
 
 **where:**  
-* op: AND, OR, XOR, NAND or NOR
+* op: CMP or TST
+  + CMP: compare by substraction
+  + TST: compare by xor
 * S: an optional suffix  
 * cond: an optional condition  
-* Rs: source register  
-* Rd: destination register  
-* Vs: source vector register  
-* Vd: destination vector register  
+* Rs1: source register 1 
+* Rs2: destination register 2
+* Vs1: source vector 1 
+* Vs2: destination vector 2
 * \#immd: immediate with 12 bits  
 
 ###Operation
-Bitwise operation(and, or, xor, nand, nor) source and destination and save to destination. 
+Compare source and destination and change the status flag accordingly.
 
 ###Restrictions  
 ###Condition Flags  
 ###Examples
-
-
-
-
-
-
-Compare
-CMP
-TST
