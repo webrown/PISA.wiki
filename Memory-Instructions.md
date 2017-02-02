@@ -7,7 +7,7 @@ op{cond} rs rd
 op{cond} Vs Vd
 op{cond} rs Vd
 
-*where*
+**where**
 * op: CPY
 * cond: an optional condition  
 * Rs: source register  
