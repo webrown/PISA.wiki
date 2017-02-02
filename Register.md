@@ -2,8 +2,8 @@
 Total Number of register: 304 registers.
 
 ##Types:
--R0 : Zero register
--R1-R3 : return registers
+-R0 : Zero register-
+R1-R3 : return registers
 -R4-R7 : int registers
 -R8-R11 :  single precision floating registers
 -R12 (=LR) : Link register
