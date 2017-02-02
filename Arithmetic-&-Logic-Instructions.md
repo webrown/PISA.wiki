@@ -24,6 +24,8 @@ Add or subtract source from destination and save to destination.
 ###Condition Flags  
 ###Examples
 
+***
+
 ##MUL, DIV and MOD Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
@@ -33,7 +35,7 @@ _op{S}{cond} #imm12 Vd_
 _op{S}{cond} Vs Vd_  
 
 **where:**  
-* op: MUL, DIB or MOD  
+* op: MUL, DIV or MOD  
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs: source register  
@@ -49,9 +51,37 @@ For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 
 ###Restrictions  
 ###Condition Flags  
 ###Examples
+***
 
-SDIV
-UDIV
+##LMUL or LDIV Instructions
+###Syntax
+_op{S}{cond} Rs Rd1 Rd2_  
+_op{S}{cond} #imm12 Rd1 Rd2_  
+_op{S}{cond} Rs Vd1 Vd2_  
+_op{S}{cond} #imm12 Vd1 Vd2_  
+_op{S}{cond} Vs Vd1 Vd2_  
+
+**where:**  
+* op: LMUL or LDIV    
+* S: an optional suffix  
+* cond: an optional condition  
+* Rs: source register  
+* Rd1: destination register1 
+* Rd2: destination register2 
+* Vs: source vector register  
+* Vd1: destination vector register  
+* Vd2: destination vector register 
+* \#immd: immediate with 12 bits  
+
+###Operation
+Long Multiply, long divide source from destination and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.
+If you want to save it as 32 bits, use DIV or MUL
+ 
+###Restrictions  
+###Condition Flags  
+###Examples
+
+
 MUL 
 ASR
 LSR
