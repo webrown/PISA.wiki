@@ -1,4 +1,8 @@
-#General Registers
+##General Registers
+
+##Name Convention
+
+##Composition
 * R0 : Zero register
   - Constant zero (read-only)
 * R1-R3 : argument/return registers(x3)
