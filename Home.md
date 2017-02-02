@@ -1,6 +1,6 @@
 ##Welcome to the PISA(Parallel Instruction Set Architecture) wiki!
 
-Author: 
+**Author:**  
 Walter Brown, YoungKyun Lee
 
 Purpose:
