@@ -10,8 +10,8 @@ op{cond} rs Vd
 **where:**
 * op: CPY
 * cond: an optional condition  
-* Rs: source register  
-* Rd: destination   
+* rs: source register  
+* rd: destination   
 * Vs: source vector  
 * Vd: destination vector
 * \#immd: immediate with 12 bits  
@@ -27,19 +27,45 @@ Copy values from source to destination.  Can also be used to load an immediate v
     CPY A0 #0x03 ; A2 is set to 3
     CPY VA VB    ; B0 is set to 3, B1-B63 are set to 2
 
+##LOD Instruction
+###Syntax
+op{cond} rs rd
+op{cond} rs Vd
 
-LDR src dest
-Ex. LDR A13 A10
-Desc.  Load contents of memory address specified in src register into register dest
+**where:**
+* op: LOD
+* cond: an optional condition  
+* rs: source register  
+* rd: destination   
+* Vd: destination vector
 
-LDR src Vdest
-Ex. LDR A13 VA
-Desc.  Load contents from memory address specified in src register to 64 beyond that into dest vector.
+###Operation
+Load contents of memory address specified in source register into destination.
 
-STR src dest
-Ex. STR A10 B52 
-Desc.  Store the contents of src register in memory address specified in the dest register.
+###Examples
+    CPY #0x03 A13 ; Copy 3 into A13 register
+    LOD A13 A14   ; Copy whatever word is at address 0x03 into register A14
+    LOD A13 VB    ; Copy the word at 0x03 and 63 addresses beyond that into vector B
 
-STR Vsrc dest
-Ex. STR VA B52 
-Desc.  Store the contents of src vector to the memory between address the address contained in register dest and 64 beyond that.
+
+
+##STO Instruction
+###Syntax
+op{cond} rs rd
+op{cond} Vs rd
+
+**where:**
+* op: STO
+* cond: an optional condition  
+* rs: source register  
+* rd: destination   
+* Vs: source vector
+
+###Operation
+Store values at source into memory address specified in destination register.
+
+###Examples
+    CPY #0x02A A42 ; Copy 0x02A into A42 register
+    CPY #0x13A B52 ; Copy 0x13A into B42 register
+    STO B52    A42 ; Store 0x13A into address 0x02A
+    
