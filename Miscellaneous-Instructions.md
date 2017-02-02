@@ -12,9 +12,9 @@ Vp: Placement vector
 Every register in Vs is set to the corresponding value at the index of Vs specified by Vp.  In C, this would look something like Vs[i] = Vs[Vp[i]] for each i.
 
 ###Examples
-ARR VA VB
+    ARR VA VB
 
-ARR VC VD
+    ARR VC VD
 
 
 
