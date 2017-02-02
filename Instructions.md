@@ -1,4 +1,4 @@
-Arithmetic Instructions
+Arithmetic & Logic Instructions
 
 Memory Instructions
 
