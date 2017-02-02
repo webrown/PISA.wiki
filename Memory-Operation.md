@@ -1,8 +1,13 @@
-CPY src dest 
-Ex. CPY R2 R7
-Desc.  Copy value in src register into dest register.
 
-CPY #immediate dest
+
+
+
+
+CPY rs rd 
+Ex. CPY A2 R7
+Desc.  Copy value in rs register into rd register.
+
+CPY #imm12 rd
 Ex. CPY #0x02 R3
 Desc.  Copy #immediate into dest register.
 
