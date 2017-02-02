@@ -7,13 +7,14 @@ op{cond} rs rd
 op{cond} Vs Vd
 op{cond} rs Vd
 
-op: CPY
-cond: an optional condition
-\#imm12: Immediate value  
-rs: Source register
-rd: Destination register
-Vs: Source vector
-Vd: Destination vector
+*where*
+* op: CPY
+* cond: an optional condition  
+* Rs: source register  
+* Rd: destination   
+* Vs: source vector  
+* Vd: destination vector
+* \#immd: immediate with 12 bits  
 
 ###Operation
 Copy values from source to destination.  Can also be used to load an immediate value into a destination.  If the source is a register and the destination is a vector, value in the register is written to every register of the vector.
