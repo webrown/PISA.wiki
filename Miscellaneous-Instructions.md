@@ -4,10 +4,10 @@
 op{cond} Vs Vd
 
 **where:**  
-op: ARR 
-cond: an optional condition  
-Vs: source vector  
-Vd: destination vector  
+* op: ARR 
+* cond: an optional condition  
+* Vs: source vector  
+* Vd: destination vector  
 
 ###Operation
 Every register in Vd is set to the corresponding value at the index of Vd specified by Vs.  
