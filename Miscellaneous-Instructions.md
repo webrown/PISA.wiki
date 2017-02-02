@@ -3,6 +3,7 @@
 ###Syntax
 op{cond} Vs Vd
 
+**where:**  
 op: ARR 
 cond: an optional condition  
 Vs: source vector  
