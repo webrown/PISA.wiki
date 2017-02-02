@@ -1,10 +1,22 @@
 #General Registers
 * R0 : Zero register
   - Constant zero (read-only)
-* R1-R3 : return registers
-* R4-R7 : integer registers
-* R8-R11 :  single precision floating registers
+* R1-R3 : argument/return registers(x3)
+  - Arguments/return values of subroutine will be stored in this.
+  - First argument/return values will be stored in R1, and so on...
+* R4-R7 : integer registers(x4)
+  - Integer values will be stored in these registers.
+  - Do not put float values in here.
+* R8-R11 :  single precision floating registers(x4)
+  - Float values will be stored in these registers.
+  - Do not put integer values in here.
 * R12 (=LR) : Link register
+  - This will store address to caller. 
+  - It is not advised to change this value manually. (See BL)
 * R13 (=SP) : Stack Pointer
+  - Pointer to current stack value.
 * R14 (=BP) : Base Pointer
+  - Pointer to current base pointer.
 * R15 (=PC) : Program Counter
+  - Pointer to current address of the program.
+  - It is not advised to change this value manually. (See B or BL).
