@@ -1,6 +1,23 @@
-ARR Vs Vp
-Ex. ARR VA VB
-Desc.  Every register in Vs is set to the corresponding value at the index of Vs specified by Vp.  In C, this would look something like Vs[i] = Vs[Vp[i]] for each i.  
+#Miscellaneous Operations
+##ARR Instruction
+###Syntax
+op{cond} Vs Vp
+
+op: ARR
+cond: an optional condition  
+Vs: Source/destination vector
+Vp: Placement vector  
+
+###Operation
+Every register in Vs is set to the corresponding value at the index of Vs specified by Vp.  In C, this would look something like Vs[i] = Vs[Vp[i]] for each i.
+
+###Examples
+ARR VA VB
+
+ARR VC VD
+
+
+IN PROGRESSS
 
 MVU Vs Vp
 Ex. MVU VA VB
