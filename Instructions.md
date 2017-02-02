@@ -29,7 +29,7 @@ Compare
 CMP
 TST
 
-Memory Instructions
+## Memory Instructions
 CPY src dest 
 Ex. CPY R2 R7
 Desc.  Copy value in src register into dest register.
@@ -62,6 +62,22 @@ STR Vsrc dest
 Ex. STR VA B52 
 Desc.  Store the contents of src vector to the memory between address the address contained in register dest and 64 beyond that.
 
-Control Instructions
+##Control Instructions
+B
 
-Vector Instructions
+BL
+
+##Vector Instructions
+
+Shift Operations:
+ARR Vsrc Vorder Vdest
+Ex. ARR VA VB VC
+Desc.  Every register in dest vector is filled with a value from src vector, the index of which is specified by the corresponding element in the order vector.  
+
+MVL Vsrc Vshift Vdest
+MVR Vsrc Vshift Vdest
+
+Vector Operations:
+SEQ destvec
+Ex.  SEQ B
+Desc.  Fill all registers in destvec with a sequence from 0 to 63, such that X0 will be given a value of 0 and X63 will be given a value of 63, where X is the vector the instruction is being performed on.
