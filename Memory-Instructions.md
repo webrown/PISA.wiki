@@ -1,23 +1,31 @@
 
+#Memory Instructions
+##CPY Instruction
+###Syntax
+op{cond} \#imm12 rd
+op{cond} rs rd
+op{cond} Vs Vd
+op{cond} rs Vd
+
+op: CPY
+cond: an optional condition
+\#imm12: Immediate value  
+rs: Source register
+rd: Destination register
+Vs: Source vector
+Vd: Destination vector
+
+###Operation
+Copy values from source to destination.  Can also be used to load an immediate value into a destination.  If the source is a register and the destination is a vector, value in the register is written to every register of the vector.
 
 
+###Examples
+    CPY #0x02 R3 ; R3 is set to 2
+    CPY R3 A2    ; A2 is set to 2 
+    CPY A2 VA    ; Every register of vector A is set to 2
+    CPY A0 #0x03 ; A2 is set to 3
+    CPY VA VB    ; B0 is set to 3, B1-B63 are set to 2
 
-
-CPY rs rd 
-Ex. CPY A2 R7
-Desc.  Copy value in rs register into rd register.
-
-CPY #imm12 rd
-Ex. CPY #0x02 R3
-Desc.  Copy #immediate into dest register.
-
-CPY #immediate Vdest
-Ex. CPY #0x02 VB
-Desc.  Copy #immediate into every register in destination vector.
-
-CPY Vsrc Vdest
-Ex. CPY VA VB
-Desc.  Copy all values in src vector into dest vector.
 
 LDR src dest
 Ex. LDR A13 A10
