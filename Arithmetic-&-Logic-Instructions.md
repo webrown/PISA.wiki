@@ -14,7 +14,7 @@ _op{S}{cond} Vs Vd_
 * Rs: source register  
 * Rd: destination   
 * Vs: source vector  
-* Vd: destination vector register  
+* Vd: destination vector
 * \#immd: immediate with 12 bits  
 
 ###Operation
