@@ -1,7 +1,8 @@
 ##Welcome to the PISA(Parallel Instruction Set Architecture) wiki!
 
 **Author:**  
-Walter Brown, YoungKyun Lee
+Walter Brown  
+YoungKyun Lee(youngkyunlee@umass.edu)
 
 Purpose:
 GPU-like CPU, we will have modified version of 32 ALU units to compute vector per one instruction.
