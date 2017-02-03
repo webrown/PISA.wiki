@@ -43,13 +43,16 @@ In above code, eq bit of all flag registers will be set to 1.
 There are three different ways to represent same flag register.
   
 FLAGX represents Xth flag register and this will store status information for 2Xth and 2X+1th vector registers.
+
     FLAG4 ; stores status information for 8th and 9th vector registers.
 
 SFLAGX equals to FLAG{floor(X/2)}.
+
     SFLAG17 ;= FLAG8
     SFLAG0  ;= FLAG0
 
 RX equals to FLAG{X-272}. 
+
     R275    ;= FLAG3
    
 
