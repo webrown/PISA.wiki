@@ -8,13 +8,12 @@ It is possible to represents any general register with RX form, where X equals t
     R0 ; represents zero register.
     R4 ; represents integer register.
 
-However, for some registers, it is recommended to use alias name.  
-These are following:
- - Zero register
- - Link register
- - Stack register
- - Base register
- - Program counter  
+However, for the following registers, it is recommended to use their alias names:
+ - Zero register (R0 = RZ)
+ - Link register (R12 = LR)
+ - Stack register (R13 = SP)
+ - Base register (R14 = BP)
+ - Program counter  (R15 = PC)
 
 Code Examples:
 
