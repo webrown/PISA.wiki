@@ -11,8 +11,13 @@ _op{cond} label_
 * label: PC address label
 
 ###Operation
-Jump to PC address defined in destination register or PC address label.
-BL operation copy the address of next PC to LR.
+Jump to PC address defined in destination register or PC address label.  
+BL operation copy the address of next PC to LR.  
+Range:
+* B with Rd: 12MB
+* B with label: 
+* BL with RD: 
+* BL with label:
 
 ###Restrictions  
 ###Condition Flags  
