@@ -14,7 +14,7 @@ Word size: 32 bits or 4 bytes
 Endian: Big Endian (FIXED)
 
 
-Conventions:
+###Conventions:  
 Memory accesses are in [brackets].  
 Immediate values have a # in front of them.  
 Vectors have a V in front of them.  The only vectors are A, B, C, and D.
