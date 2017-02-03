@@ -2,10 +2,10 @@
 #Memory Instructions
 ##CPY Instruction
 ###Syntax
-_op{cond} \#imm12 rd_
-_op{cond} rs rd_
-_op{cond} Vs Vd_
-_op{cond} rs Vd_
+_op{cond} \#imm12 rd_  
+_op{cond} rs rd_  
+_op{cond} Vs Vd_  
+_op{cond} rs Vd_  
 
 **where:**
 * op: CPY
@@ -32,8 +32,8 @@ Copy values from source to destination.  Can also be used to load an immediate v
 
 ##LOD Instruction
 ###Syntax
-_op{cond} rs rd_
-_op{cond} rs Vd_
+_op{cond} rs rd_  
+_op{cond} rs Vd_  
 
 **where:**
 * op: LOD
@@ -58,8 +58,8 @@ Load contents of memory address specified in source register into destination.
 
 ##STO Instruction
 ###Syntax
-_op{cond} rs rd_
-_op{cond} Vs rd_
+_op{cond} rs rd_  
+_op{cond} Vs rd_  
 
 **where:**
 * op: STO
