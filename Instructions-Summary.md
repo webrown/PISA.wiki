@@ -2,38 +2,43 @@
 
 ## Instruction Classes
 Assembly instructions are broken down into ____ classes:
-* Arithmetic & Logical
-** ADD
-** SUB
-** MUL
-** DIV
-** MOD
-** LMUL
-** LDIV
-** LSR
-** LSL
-** ROR
-** RRX
-** AND
-** OR
-** XOR
-** NAND
-** NOR
-** NOT
-** CMP
-** TST ???
 
-* Conditional
-** B
-** BL
+### Arithmetic & Logical
 
-* Memory
-** CPY
-** LOD
-** STO
+* ADD
+* SUB
+* MUL
+* DIV
+* MOD
+* LMUL
+* LDIV
+* LSR
+* LSL
+* ROR
+* RRX
+* AND
+* OR
+* XOR
+* NAND
+* NOR
+* NOT
+* CMP
+* TST ???
 
-* Miscellaneous
-** ARR
-** MVD
-** MVU
-** SEQ
+### Conditional
+* B
+* BL
+
+
+### Memory
+* CPY
+* LOD
+* STO
+
+
+
+### Miscellaneous
+* ARR
+* MVD
+* MVU
+* SEQ
