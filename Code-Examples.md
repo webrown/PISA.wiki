@@ -1,4 +1,4 @@
-##Adding numbers in a vector line.
+##Sum numbers in a vector line.
     SEQ VB
     MOD #0b2 VB
     CPY VC
