@@ -4,14 +4,20 @@
 Walter Brown  
 YoungKyun Lee(youngkyunlee@umass.edu)
 
-Purpose:
+**Purpose:**  
 GPU-like CPU, we will have modified version of 32 ALU units to compute vector per one instruction.
 
-Von Newman Architecutre
+**Architecture:**  
+Von Newman Architecture (Princeton)
 
-Word size: 32 bits or 4 bytes
+**Word size:**  
+32 bits or 4 bytes
 
-Endian: Big Endian (FIXED)
+**Endian:**  
+Big Endian (FIXED)
+
+**Number of registers**  
+304 registers(only 64 of them can be managed individually.)
 
 
 ###Conventions:  
