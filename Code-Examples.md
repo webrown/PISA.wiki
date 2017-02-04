@@ -1,17 +1,39 @@
 ##Sum numbers in a vector line.
-    SEQ VB
-    MOD #0b2 VB
-    CPY VC
-    ADD #1 VC
-    MOD #0b2 VC 
-    MUL VA VB
-    MUL VC VA
-    MVD #1 VA
-    ADD VA VB
-    SEQ VD
-    LSR #1 VD
-    MUL VC VD
-    MVD VD VA
+    ;R1 contains the address of array
+    ;Sum of any set of elements in array <= 2^31
+    ;R2 contains the size of array (For simplicity, let's say the size of array is 64+m, where m is divisible by 64)
+    ;Return will be in R1
+    sum:
+    ADD R2 R1          ; R2 = R1 + R2;
+    CPY R1 VA          ; load R1 to R+64*4 on VA.
+    do: 
+    ADD #0x80 R1       ; R1 += 64 * 4
+    CPU R1 VB          ; load next part of array to VB
+    ADD VB VA          ; VA = VA +VB
+    whlie:
+    CMP R1 R2          ; compare R1 R2
+    BNE do             ; If R1 and R2 is not equal goto do
+    
+    CPY LR R3          ; save link reg value to R3
+    BL  condense       ; goto condense
+    CPY VA0 R1         ;  put in VA0 in R1
+    BL R3              ; return to the caller
+
+    condense:
+    CPY #0x40 R1       ; R1 = 64
+    SEQ VC             ; VC = [0,1,2, ... 63]
+    do:
+    CMP R1 VC          ; compare VC and R1
+    LSR #0x01 R1       ; R1 = R1 / 2
+    CPYGT VA VB        ; Copy if reg indexes are greater than R1
+    MVD R1 VB          ; move down VB(align VA and VB)
+    ADD VA VB          ; add VA and VB
+    while:
+    CMP R1 1           ; compare R1 and 0
+    BNE do             ; if R1 is not zero, then go back to do label
+    BL LR              ; return to caller
+
+    
    
 ##Loading an array from memory into the registers
     SEQ VA             ; vector A is [0,1,2,3...63]
