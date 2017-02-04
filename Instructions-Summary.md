@@ -1,7 +1,7 @@
 # Instruction Summary
 
 ## Instruction Classes
-Assembly instructions are broken down into ____ classes:
+Assembly instructions are broken down into classes:
 
 ### Arithmetic & Logical
 
