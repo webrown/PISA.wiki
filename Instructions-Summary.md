@@ -34,6 +34,8 @@ Assembly instructions are broken down into classes:
 * CPY
 * LOD
 * STO
+* RVE
+* WVE
 
 
 
