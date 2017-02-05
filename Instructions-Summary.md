@@ -1,4 +1,5 @@
 # Instruction Summary
+PISA is loosely based on the ARM ISA.  There are many similar commands between these two.
 
 ## Instruction Classes
 Assembly instructions are broken down into classes:
