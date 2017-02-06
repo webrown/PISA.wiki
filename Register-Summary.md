@@ -1,6 +1,7 @@
 
 #Register Summary
 * Total Number of register: 304 registers.
+* There are only 64 accessible registrs.
 * Each register can contain up to 32 bits of data.(Since word size = 32 bits)
 * Compositions
  + 16 General Registers
