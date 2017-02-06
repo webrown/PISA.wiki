@@ -2,9 +2,9 @@
 ##ADD(+) and SUB(-) Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm12 Rd_  
+_op{S}{cond} #imm16 Rd_  
 _op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm12 Vd_  
+_op{S}{cond} #imm16 Vd_  
 _op{S}{cond} Vs Vd_  
 
 **where:**  
@@ -15,7 +15,7 @@ _op{S}{cond} Vs Vd_
 * Rd: destination   
 * Vs: source vector  
 * Vd: destination vector
-* \#immd: immediate with 12 bits  
+* \#imm16: immediate with 16 bits  
 
 ###Operation
 Add or subtract source from destination and save to destination. 
@@ -47,6 +47,7 @@ Add or subtract destination1 from destination2 and save to destination2. If ther
 
 ###Restrictions  
 ###Condition Flags  
+It will set group E, C, S, O and U.
 ###Examples
     ADC R1 R2   ; R1:R2 = R1 + R2
     + VA VB     ; for i in range(0, 64): RAi: RBi = RBi + RAi
@@ -56,9 +57,9 @@ Add or subtract destination1 from destination2 and save to destination2. If ther
 ##MUL, DIV and MOD Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm12 Rd_  
+_op{S}{cond} #imm16 Rd_  
 _op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm12 Vd_  
+_op{S}{cond} #imm16 Vd_  
 _op{S}{cond} Vs Vd_  
 
 **where:**  
@@ -69,7 +70,7 @@ _op{S}{cond} Vs Vd_
 * Rd: destination register  
 * Vs: source vector   
 * Vd: destination vector  
-* \#immd: immediate with 12 bits  
+* \#imm16: immediate with 16 bits  
 
 ###Operation
 Multiply, divide or modulo source from destination and save to destination.  
@@ -83,9 +84,9 @@ For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 
 ##LMUL or LDIV Instructions
 ###Syntax
 _op{S}{cond} Rs Rd1 Rd2_  
-_op{S}{cond} #imm12 Rd1 Rd2_  
+_op{S}{cond} #imm16 Rd1 Rd2_  
 _op{S}{cond} Rs Vd1 Vd2_  
-_op{S}{cond} #imm12 Vd1 Vd2_  
+_op{S}{cond} #imm16 Vd1 Vd2_  
 _op{S}{cond} Vs Vd1 Vd2_  
 
 **where:**  
@@ -98,7 +99,7 @@ _op{S}{cond} Vs Vd1 Vd2_
 * Vs: source vector  
 * Vd1: destination vector  
 * Vd2: destination vector2  
-* \#immd: immediate with 12 bits  
+* \#imm16: immediate with 16 bits  
 
 ###Operation
 Long Multiply, long divide source from destination and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.
@@ -114,9 +115,9 @@ If you want to save it as 32 bits, use DIV or MUL
 ##LSR, LSL, ROR and ASR Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm12 Rd_  
+_op{S}{cond} #imm16 Rd_  
 _op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm12 Vd_  
+_op{S}{cond} #imm16 Vd_  
 _op{S}{cond} Vs Vd_  
 
 **where:**  
@@ -131,7 +132,7 @@ _op{S}{cond} Vs Vd_
 * Rd: destination register  
 * Vs: source vector register  
 * Vd: destination vector register  
-* \#immd: immediate with 12 bits  
+* \#imm16: immediate with 16 bits  
 
 ###Operation
 shift destination left or right by source and save to destination. 
@@ -151,9 +152,9 @@ shift destination left or right by source and save to destination.
 ##AND, OR, XOR, NAND or NOR Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm12 Rd_  
+_op{S}{cond} #imm16 Rd_  
 _op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm12 Vd_  
+_op{S}{cond} #imm16 Vd_  
 _op{S}{cond} Vs Vd_  
 
 **where:**  
@@ -164,7 +165,7 @@ _op{S}{cond} Vs Vd_
 * Rd: destination register  
 * Vs: source vector register  
 * Vd: destination vector register  
-* \#immd: immediate with 12 bits  
+* \#imm16: immediate with 16 bits  
 
 ###Operation
 Bitwise operation(and, or, xor, nand, nor) source and destination and save to destination. 
@@ -201,9 +202,9 @@ Bitwise operation(not) source and save to destination.
 ##CMP Instruction
 ###Syntax
 _op{S}{cond} Rs1 Rs2_  
-_op{S}{cond} #imm12 Rs1_  
+_op{S}{cond} #imm16 Rs1_  
 _op{S}{cond} Rs1 Vs1_  
-_op{S}{cond} #imm12 Vs1_  
+_op{S}{cond} #imm16 Vs1_  
 _op{S}{cond} Vs1 Vs2_  
 
 **where:**  
@@ -214,7 +215,7 @@ _op{S}{cond} Vs1 Vs2_
 * Rs2: destination register 2
 * Vs1: source vector 1 
 * Vs2: destination vector 2
-* \#immd: immediate with 12 bits  
+* \#imm16: immediate with 12 bits  
 
 ###Operation
 Compare source and destination and change the status flag accordingly.
