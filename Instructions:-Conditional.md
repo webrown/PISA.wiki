@@ -3,11 +3,13 @@
 ###Syntax
 _op{cond} Rd_  
 _op{cond} label_ 
+_op{cond} \#immd21_ 
 
 **where:**  
 * op: B
 * cond: an optional condition  
 * Rd: destination register
+* \#immd: immediate with 21 bits
 * label: PC address label
 
 ###Operation
