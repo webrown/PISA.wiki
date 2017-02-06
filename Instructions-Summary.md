@@ -1,13 +1,11 @@
 # Instruction Summary
 PISA is loosely based on the ARM ISA.  There are many similar commands between these two.
 
-## Instruction Classes
-Assembly instructions are broken down into classes:
-
-### Arithmetic & Logical
-
-* ADD
-* SUB
+Instruction | Code
+------------|-------------
+ADD         |  00001
+ADDS        | 000001
+SUB
 * MUL
 * DIV
 * MOD
