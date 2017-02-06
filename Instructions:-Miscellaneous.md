@@ -69,3 +69,52 @@ Fill all registers in Vs with a sequence from 0 to 63, such that X0 will be give
 ###Condition Flags  
 ###Examples
     SEQ VB ; Set VB to [0,1,2,3,4...63]
+
+##RVE Instruction
+###Syntax
+_op{cond} Vs \#imm6 rd_  
+_op{cond} Vs rs rd_  
+
+**where:**
+* op: RVE
+* cond: an optional condition  
+* rs: source register  
+* rd: destination   
+* Vs: source vector  
+* \#immd: immediate with 6 bits  
+
+###Operation
+Reads a Vector Element and writes it in a register.  The index stated by rs is taken modulo 64.
+
+###Restrictions
+
+###Condition Flags
+
+###Examples
+    RVE VA #0x3 R4 ; Load the contents of A[3] into register R4
+    RVE VB R4 R5   ; Put B[i] in R5, where i is the index taken from register A[3]
+
+##WVE Instruction
+###Syntax
+_op{cond} rs Vd \#imm6_  
+_op{cond} rs Vd rd_  
+
+**where:**
+* op: WVE
+* cond: an optional condition  
+* rs: source register  
+* rd: destination register  
+* Vd: destination vector  
+* \#immd: immediate with 6 bits  
+
+###Operation
+Writes a value into a Vector Element.  The index stated by rd is taken modulo 64.
+
+###Restrictions
+
+###Condition Flags
+
+###Examples
+    RVE VA #0x3F R4 ; Load the contents of A[63] into register R4
+    ADD 0x1 R4      ; Increment the value by 1
+    WVE R4 VA 0x3F  ; Store the incremented value
