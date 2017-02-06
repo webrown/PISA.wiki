@@ -1,0 +1,39 @@
+#Assembly Syntax
+##Variable
+###Immediate: 
+There are three ways to represent immediate values:
+* #0b(binary number)
+* #0d(decimal number)
+* #0x(hexadecimal number)
+
+###Register:  
+There are many different ways to represent registers:  
+For more details, check register section
+
+###Vector:  
+Vector can be represented as following:  
+* VX where X is one of {A,B,C,D}
+
+###Example:
+    #0x12 ;= #0b10001 = #0d18
+    RZ    ;= R0 
+    VA    ;= vector line A
+
+##Instruction
+
+
+##Label
+Any label has to be composed of only lower case and _ and end with ":".
+###Example:
+    this_is_label:
+    this is not label:
+    aaa: ;is a label
+    Aaa: ;is not a label
+
+
+##Comment
+Any line of instruction can be commented by adding ";". Any strings after ";" will be considered as a comment
+###Example:
+    ; This is a comment
+    ADD R1 R2 ; is not a comment
+    ; ADD R1 R2 is a comment
