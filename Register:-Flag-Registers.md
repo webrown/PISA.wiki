@@ -34,8 +34,8 @@ Every instruction has a condition field that contains a flag condition code.  Th
 ##Conditional Codes
 No. | Code | Suffix | Group | Description 
 ----|------|--------|-------|-------------
-00  | 0000 |   EQ   |E| Equals to Zero
-01  | 0001 |   NE   |E| Not equals to zero
+00  | 0000 |   EQ   |E| Equals
+01  | 0001 |   NE   |E| Not equals
 02  | 0010 |   CS   |C| Carry set
 03  |0011 |   CC   |C| Carry clear
 04  |0100 |   MI   |S| Minus/Negative
