@@ -17,5 +17,8 @@ Data and instruction will be stored in same memory.
 **Endian:**  
 Big Endian.  
 
+**Memory size**
+256MB (2^28 addressing space)
+
 **Number of registers**  
 304 registers (Check Register section)  
