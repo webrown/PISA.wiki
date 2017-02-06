@@ -206,11 +206,11 @@ It will set group E and S.
 #Compare Instruction
 ##CMP Instruction
 ###Syntax
-_op{S}{cond} Rs1 Rs2_  
-_op{S}{cond} #imm16 Rs1_  
-_op{S}{cond} Rs1 Vs1_  
-_op{S}{cond} #imm16 Vs1_  
-_op{S}{cond} Vs1 Vs2_  
+_op{cond} Rs1 Rs2_  
+_op{cond} #imm16 Rs1_  
+_op{cond} Rs1 Vs1_  
+_op{cond} #imm16 Vs1_  
+_op{cond} Vs1 Vs2_  
 
 **where:**  
 * op: CMP
@@ -226,6 +226,6 @@ _op{S}{cond} Vs1 Vs2_
 Compare source and destination and change the status flag accordingly.
 
 ###Restrictions  
-It will set group E.
 ###Condition Flags  
+It will set group E.
 ###Examples
