@@ -1,5 +1,5 @@
 ##Welcome to the PISA(Parallel Instruction Set Architecture) wiki!
-
+![](http://people.umass.edu/youngkyunlee/pisa_lol.png)
 **Author:**  
 Walter Brown  
 YoungKyun Lee(youngkyunlee@umass.edu)
