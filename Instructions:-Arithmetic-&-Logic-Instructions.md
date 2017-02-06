@@ -80,7 +80,8 @@ For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 
 ###Condition Flags  
 It will set group E, C, S, and O.
 ###Examples
-
+    SEQ VA     ; VA is [0,1,2,3,4...63]
+    MOD 0x2 VA ; VA is now [0,1,0,1,0,1...]
 
 ##LMUL or LDIV Instructions
 ###Syntax
