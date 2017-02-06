@@ -3,36 +3,55 @@ PISA is loosely based on the ARM ISA.  There are many similar commands between t
 
 Group|Instruction | Symbol| #Operands  | Opcode
 -----|------------|------ |-------|----------
-Arith.| ADD       | +| 2| 000001
-Arith.| ADC      | ++| 2|000001
-Arith.|SUB| -|2|000000
-Arith.|SBC| --|2|000000
-Arith.|MUL| *| 2|
-Arith.|LMUL| **|2|
-Arith.|DIV| /|2|
-Arith.|LDIV| //|2|
-Arith.|MOD| %|2|
-Shift|LSR| >>|2|
-Shift|LSL| <<|2|
-Shift|ROR| R>|2|
-Shift|ASR| A>| 2|
-Logic|AND| &|2|
-Logic|OR| \||2|
-Logic|XOR| ^|2|
-Logic|NAND| !&|2|
-Logic|NOR| !\||2|
-Logic|NOT| !|1|
-Cond.|CMP| ==|2|
-Cond.| B| $ |1|
-Memory|CPY| = |2|
-Memory|LOD| ->|2|
-Memory|STO| <-|2|
-Misc.|RVE| NONE|2|
-Misc.|WVE| NONE|2|
-Misc.|ARR| NONE |2|
-Misc.|MVD| NONE|2|
-Misc.|MVU| NONE|2|
-Misc.|SEQ| NONE|1|
+Arith.| ADD       | +| 2| 010000 
+Arith.| ADDS      | +.| 2| 010001 
+Arith.| ADC      | ++| 2|010010
+Arith.| ADCS      | ++.| 2|010011
+Arith.|SUB| -|2| 010100
+Arith.|SUBS| -.|2| 010101
+Arith.|SBC| --|2|010110
+Arith.|SBCS| --.|2|010111
+Arith.|MUL| *| 2|011000
+Arith.|MULS| *.| 2|011001
+Arith.|LMUL| **|2| 011010
+Arith.|LMULS| **.|2| 011011
+Arith.|DIV| /|2| 011100
+Arith.|DIVS| /.|2| 011101
+Arith.|LDIV| //|2| 011110
+Arith.|LDIV| //.|2| 011111
+Arith.|MOD| %|2|100000
+Arith.|MODS| %.|2|100001
+Shift|LSR| >>|2|101000
+Shift|LSRS| >>.|2|101001
+Shift|LSL| <<|2| 101010
+Shift|LSLS| <<.|2| 101011
+Shift|ROR| R>|2| 101100
+Shift|RORS| R>.|2| 101101
+Shift|ASR| A>| 2| 101110
+Shift|ASRS| A>| 2| 101111
+Logic|AND| &|2|110000
+Logic|ANDS| &.|2|110001
+Logic|NAND| !&|2| 110010
+Logic|NANDS| !&.|2| 110011
+Logic|OR| \||2|110100
+Logic|ORS| \|.|2|110101.
+Logic|NOR| !\||2| 110110
+Logic|NORS| !\|.|2| 110111
+Logic|XOR| ^|2|111000
+Logic|XORS| ^.|2|111001
+Logic|NOT| !|1| 111010
+Logic|NOTS| !.|1| 111011
+Cond.| B| $ |1| 000000
+Cond.|CMP| ==|2| 000001
+Memory|CPY| = |2|000100
+Memory|LOD| ->|2|000101
+Memory|STO| <-|2|000110
+Misc.|RVE| NONE|2| 001000
+Misc.|WVE| NONE|2| 001001
+Misc.|MVD| NONE|2| 001010
+Misc.|MVU| NONE|2| 001011
+Misc.|ARR| NONE |2| 001100
+Misc.|SEQ| NONE|1| 001101
 
 ## Machine Code
 All instructions run on roughly the same format when translated to machine code.  Fields are in this order:
