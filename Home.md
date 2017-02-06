@@ -21,7 +21,6 @@ Big Endian (FIXED)
 
 
 ###Conventions:  
-Memory accesses are in [brackets].  
 Immediate values have a # in front of them.  
 Vectors have a V in front of them.  The only vectors are A, B, C, and D.
 Anything else is a register.
