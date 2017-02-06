@@ -180,6 +180,12 @@ Bitwise operation(and, or, xor, nand, nor) source and destination and save to de
 ###Condition Flags  
 It will set group E and S.
 ###Examples
+    CPY 0x1 VA ; VA is [1,1,1,1,1...] (1 = 00000001)
+    CPY 0x4 VB ; VB is [4,4,4,4,4...] (4 = 00000100)
+    OR  VA  VB ; VB is [5,5,5,5,5...] (5 = 00000101)
+
+***
+
 
 ##NOT Instructions
 ###Syntax
