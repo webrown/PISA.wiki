@@ -21,4 +21,7 @@ Big Endian.
 256MB (2^28 addressing space)
 
 **Number of registers**  
-304 registers (Check Register section)  
+304 registers (Check Register section) 
+16 General Registers
+12 Float registers
+ 
