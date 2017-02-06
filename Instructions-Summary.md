@@ -24,7 +24,6 @@ Assembly instructions are broken down into classes:
 * NOR
 * NOT
 * CMP
-* TST ???
 
 ### Conditional
 * B
