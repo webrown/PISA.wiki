@@ -59,3 +59,8 @@ Compare source and destination and change the status flag accordingly.
 ###Condition Flags  
 It will set group E.
 ###Examples
+    CPY 0x0 R4       ; R4 starts at 0
+    FORLOOPSTART:    ; This is the line we want to jump back to.
+    ADD 0x1 R4       ; Add 1 to R4
+    CMP 0xA R4       ; Get flags, is 10 greater than R4?
+    BGT FORLOOPSTART ; Jump back if 10 is still greater than R4.
