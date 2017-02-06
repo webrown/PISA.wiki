@@ -25,14 +25,14 @@ Code Examples:
 * R0(=RZ) : Zero register
   - Constant zero (read-only)
 * R1-R3 : argument/return registers(x3)
-  - Arguments/return values of subroutine will be stored in this.
+  - By convention, arguments/return values of subroutine will be stored in this.
   - First argument/return values will be stored in R1, and so on...
 * R4-R7 : integer registers(x4)
   - Integer values will be stored in these registers.
-  - Do not put float values in here.
+  - Not recommended to put float values in here.
 * R8-R11 :  single precision floating registers(x4)
   - Float values will be stored in these registers.
-  - Do not put integer values in here.
+  - Not recommended to put integer values in here.
 * R12 (=LR) : Link register
   - This will store address to caller. 
   - It is not advised to change this value manually. (See BL)
