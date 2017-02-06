@@ -194,32 +194,3 @@ Bitwise operation(not) source and save to destination.
 ###Condition Flags  
 It will set group E and S.
 ###Examples
-
-***  
-
-#Compare Instruction
-##CMP Instruction
-###Syntax
-_op{cond} Rs1 Rs2_  
-_op{cond} #imm16 Rs1_  
-_op{cond} Rs1 Vs1_  
-_op{cond} #imm16 Vs1_  
-_op{cond} Vs1 Vs2_  
-
-**where:**  
-* op: CMP
-* S: an optional suffix  
-* cond: an optional condition  
-* Rs1: source register 1 
-* Rs2: destination register 2
-* Vs1: source vector 1 
-* Vs2: destination vector 2
-* \#imm16: immediate with 12 bits  
-
-###Operation
-Compare source and destination and change the status flag accordingly.
-
-###Restrictions  
-###Condition Flags  
-It will set group E.
-###Examples
