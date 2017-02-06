@@ -19,45 +19,39 @@ _op{S}{cond} Vs Vd_
 
 ###Operation
 Add or subtract source from destination and save to destination. 
-
 ###Restrictions  
 ###Condition Flags  
+It will set group E, C, S, O and U.
 ###Examples
-    ADD R1 R2 ; R2 = R1 + R2
-    + R1 R2 ; R2 = R1 + R2
-    SUB R2 VA ; for each element in VA, subtract R2 from it and store back
-    - #0x01 R1; R1 = R1 - 1
+    ADD R1 R2  ; R2 = R1 + R2
+    + R1 R2    ; R2 = R1 + R2
+    SUB R2 VA  ; for each element in VA, subtract R2 from it and store back
+    - #0x01 R1 ; R1 = R1 - 1
 
 ##ADC(++) and SBC(--) Instructions
 ###Syntax
-_op{S}{cond} Rs Rd1 Rd2_  
-_op{S}{cond} #imm12 Rd1 Rd2 _  
-_op{S}{cond} Rs Vd1 Vd2 _  
-_op{S}{cond} #imm12 Vd1 Vd2 _  
-_op{S}{cond} Vs Vd1 Vd2_  
+_op{S}{cond} Rd1 Rd2_   
+_op{S}{cond} Vd1 Vd2_  
 
 **where:**  
 * op: ADC(++) or SBC(--)
 * S: an optional suffix  
 * cond: an optional condition  
-* Rs: source register  
 * Rd1 : destination register 1   
 * Rd2 : destination register 2   
-* Vs: source vector  
 * Vd1: destination vector 1  
 * Vd2: destination vector 2 
-* \#immd: immediate with 12 bits  
 
 ###Operation
-Add or subtract source from destination and save to destination. If there is any carry from underflow or overflow, then destination 2 will be set as #0x00000001 for ADC and 0xffffffff for SBC operation.
+Add or subtract destination1 from destination2 and save to destination2. If there is underflow or overflow, then destination 1 will be set as #0x00000001 for ADC and 0xffffffff for SBC operation.
 
 ###Restrictions  
 ###Condition Flags  
 ###Examples
-    ADC R1 R2 R3; R2 = R1 + R2
-    + R1 R2 ; R2 = R1 + R2
-    SUB R2 VA ; for each element in VA, subtract R2 from it and store back
-    - #0x01 R1; R1 = R1 - 1
+    ADC R1 R2   ; R1:R2 = R1 + R2
+    + VA VB     ; for i in range(0, 64): RAi: RBi = RBi + RAi
+    SUB VB VA   ; for i in range(0, 64): RBi: RAi = RAi - RBi
+    - R4 R1     ; R4:R1 = R1 - R4
 
 ##MUL, DIV and MOD Instructions
 ###Syntax
