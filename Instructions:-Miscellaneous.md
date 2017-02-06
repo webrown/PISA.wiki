@@ -17,9 +17,6 @@ If the value in Vs[i] is not a proper index of Vd, that particular element of Vd
 
 ###Restrictions  
 
-
-###Condition Flags  
-
 ###Examples
     SEQ VC      ; Vector C now contains [0,1,2,3,4,5... 63]
     ARR VA  VC  ; ARRanges VA based on the indexes specified by VB.  This did nothing in this particular case.
