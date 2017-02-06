@@ -46,6 +46,7 @@ _op{cond} rs Vd_
 Load contents of memory address specified in source register into destination.
 
 ###Restrictions
+Do not request an address that does not exist.  Behavior is ill defined in this case.
 
 ###Condition Flags
 
@@ -72,6 +73,7 @@ _op{cond} Vs rd_
 Store values at source into memory address specified in destination register.
 
 ###Restrictions
+Do not request an address that does not exist.  Behavior is ill defined in this case.
 
 ###Condition Flags
 ###Examples
