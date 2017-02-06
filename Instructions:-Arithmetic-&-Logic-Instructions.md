@@ -1,5 +1,5 @@
 #Arithmetic Instructions 
-##ADD and SUB Instructions
+##ADD(+) and SUB(-) Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
 _op{S}{cond} #imm12 Rd_  
@@ -8,7 +8,7 @@ _op{S}{cond} #imm12 Vd_
 _op{S}{cond} Vs Vd_  
 
 **where:**  
-* op: SUB or ADD  
+* op: ADD(+) or SUB(-)
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs: source register  
@@ -23,8 +23,39 @@ Add or subtract source from destination and save to destination.
 ###Restrictions  
 ###Condition Flags  
 ###Examples
+    ADD R1 R2 ; R2 = R1 + R2
+    + R1 R2 ; R2 = R1 + R2
+    SUB R2 VA ; for each element in VA, subtract R2 from it and store back
+    - #0x01 R1; R1 = R1 - 1
 
+##ADC(++) and SBC(--) Instructions
+###Syntax
+_op{S}{cond} Rs Rd1 Rd2_  
+_op{S}{cond} #imm12 Rd1 Rd2 _  
+_op{S}{cond} Rs Vd1 Vd2 _  
+_op{S}{cond} #imm12 Vd1 Vd2 _  
+_op{S}{cond} Vs Vd1 Vd2_  
 
+**where:**  
+* op: ADC(++) or SBC(--)
+* S: an optional suffix  
+* cond: an optional condition  
+* Rs: source register  
+* Rd: destination   
+* Vs: source vector  
+* Vd: destination vector
+* \#immd: immediate with 12 bits  
+
+###Operation
+Add or subtract source from destination and save to destination. 
+
+###Restrictions  
+###Condition Flags  
+###Examples
+    ADD R1 R2 ; R2 = R1 + R2
+    + R1 R2 ; R2 = R1 + R2
+    SUB R2 VA ; for each element in VA, subtract R2 from it and store back
+    - #0x01 R1; R1 = R1 - 1
 
 ##MUL, DIV and MOD Instructions
 ###Syntax
