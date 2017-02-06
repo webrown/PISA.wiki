@@ -84,26 +84,20 @@ It will set group E, C, S, and O.
 
 ##LMUL or LDIV Instructions
 ###Syntax
-_op{S}{cond} Rs Rd1 Rd2_  
-_op{S}{cond} #imm16 Rd1 Rd2_  
-_op{S}{cond} Rs Vd1 Vd2_  
-_op{S}{cond} #imm16 Vd1 Vd2_  
-_op{S}{cond} Vs Vd1 Vd2_  
+_op{S}{cond} Rd1 Rd2_  
+_op{S}{cond} Vd1 Vd2_  
 
 **where:**  
 * op: LMUL or LDIV    
 * S: an optional suffix  
 * cond: an optional condition  
-* Rs: source register  
 * Rd1: destination register1 
 * Rd2: destination register2 
-* Vs: source vector  
 * Vd1: destination vector  
-* Vd2: destination vector2  
-* \#imm16: immediate with 16 bits  
+* Vd2: destination vector2   
 
 ###Operation
-Long Multiply, long divide source from destination and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.
+Long Multiply, long divide destination1 from destination2 and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.
 If you want to save it as 32 bits, use DIV or MUL
  
 ###Restrictions  
