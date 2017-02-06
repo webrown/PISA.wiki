@@ -26,9 +26,9 @@ Big Endian.
 * 64 x 4 Vector Registers(hidden)
 * 32 Flag Registers(hidden)
 
-**Total number of vector lines**
+**Total number of vector lines**  
 4 - 12 vector lines
 
 **Total number of instructions**  
-(#instruction) - 64 instructions (Check Instruction section)
+32 - 64 instructions (Check Instruction section)
  
