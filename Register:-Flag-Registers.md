@@ -49,5 +49,5 @@ No. | Code | Suffix | Group | Description
 12  |1100 |   LT   |E| Less than
 13 |1101 |   GT   |E| Greater than
 14|1110 |   AL   |A| Always
-15|1111 |   UN   |E| Undefined
+15|1111 |   UN   |U| Undefined
 
