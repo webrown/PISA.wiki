@@ -20,8 +20,9 @@ Big Endian.
 **Memory size**  
 256MB (2^28 addressing space)
 
-**Number of registers**  
-304 registers (Check Register section) 
-16 General Registers
-12 Float registers
+**Total number of registers**  
+308 registers (Check Register section)   
+20 General Registers
+64 x 4 Vector Registers(hidden)
+32 Flag Registers(hidden)
  
