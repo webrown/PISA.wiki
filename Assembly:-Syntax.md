@@ -20,10 +20,21 @@ Vector can be represented as following:
     VA    ;= vector line A
 
 ##Instruction
+Instruction has to be either all upper case letters or lower case letters.  
+Instruction has to be at the start of a line.  
+Instruction can have conditional keywords(see Flag Register) immediately after the last letter of the instruction.
+Most instruction as following syntax: INSTRUCTION{CONDITION} op1 op2  
 
+###Examples:
+    ADDLE V1 V2 ;is an instruction
+    addle V1 V2 ;is an instruction
+    addLE V1 V2 ;is not an instruction
 
 ##Label
-Any label has to be composed of only lower case and _ and end with ":".
+Any label has to be composed of only lower case and _ and end with ":". 
+Label has to be at the start of a line.
+
+
 ###Example:
     this_is_label:
     this is not label:
