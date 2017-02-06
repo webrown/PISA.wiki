@@ -165,8 +165,8 @@ Bitwise operation(not) source and save to destination.
 
 ***  
 
-#Compare Instructions 
-##CMP or TST Instructions
+#Compare Instruction
+##CMP Instruction
 ###Syntax
 _op{S}{cond} Rs1 Rs2_  
 _op{S}{cond} #imm12 Rs1_  
@@ -175,9 +175,7 @@ _op{S}{cond} #imm12 Vs1_
 _op{S}{cond} Vs1 Vs2_  
 
 **where:**  
-* op: CMP or TST
-  + CMP: compare by substraction
-  + TST: compare by xor
+* op: CMP
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs1: source register 1 
