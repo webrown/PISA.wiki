@@ -21,7 +21,7 @@ _op{S}{cond} Vs Vd_
 Add or subtract source from destination and save to destination. 
 ###Restrictions  
 ###Condition Flags  
-It will set group E, C, S, O and U.
+It will set group E, C, S and O.
 ###Examples
     ADD R1 R2  ; R2 = R1 + R2
     + R1 R2    ; R2 = R1 + R2
@@ -47,7 +47,7 @@ Add or subtract destination1 from destination2 and save to destination2. If ther
 
 ###Restrictions  
 ###Condition Flags  
-It will set group E, C, S, O and U.
+It will set group E, C, S and O.
 ###Examples
     ADC R1 R2   ; R1:R2 = R1 + R2
     + VA VB     ; for i in range(0, 64): RAi: RBi = RBi + RAi
@@ -78,6 +78,7 @@ For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 
  
 ###Restrictions  
 ###Condition Flags  
+It will set group E, C, S, and O.
 ###Examples
 
 
@@ -107,6 +108,7 @@ If you want to save it as 32 bits, use DIV or MUL
  
 ###Restrictions  
 ###Condition Flags  
+It will set group C, S, and O.
 ###Examples
 
 ***  
@@ -139,6 +141,7 @@ shift destination left or right by source and save to destination.
 
 ###Restrictions  
 ###Condition Flags  
+It will set group S, and O.
 ###Examples
     CPY 0xFFFF R5 ; Fill lower 16 bits of R5 with 1s.
     CPY 0xFFFFFFFF R6
@@ -172,6 +175,7 @@ Bitwise operation(and, or, xor, nand, nor) source and destination and save to de
 
 ###Restrictions  
 ###Condition Flags  
+It will set group E and S.
 ###Examples
 
 ##NOT Instructions
@@ -194,6 +198,7 @@ Bitwise operation(not) source and save to destination.
 
 ###Restrictions  
 ###Condition Flags  
+It will set group E and S.
 ###Examples
 
 ***  
@@ -221,5 +226,6 @@ _op{S}{cond} Vs1 Vs2_
 Compare source and destination and change the status flag accordingly.
 
 ###Restrictions  
+It will set group E.
 ###Condition Flags  
 ###Examples
