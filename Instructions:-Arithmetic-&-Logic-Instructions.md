@@ -112,6 +112,11 @@ shift destination left or right by source and save to destination.
 ###Restrictions  
 ###Condition Flags  
 ###Examples
+    CPY 0xFFFF R5 ; Fill lower 16 bits of R5 with 1s.
+    CPY 0xFFFFFFFF R6
+    LSL 0x10 R5 ; Now R5 has 1s in only the 16 upper bits.
+    OR R5 R6 ; Now R5 is completely filled with 1s.
+
 
 ***  
 
