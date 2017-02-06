@@ -41,18 +41,20 @@ _op{S}{cond} Vs Vd1 Vd2_
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs: source register  
-* Rd: destination   
+* Rd1 : destination register 1   
+* Rd2 : destination register 2   
 * Vs: source vector  
-* Vd: destination vector
+* Vd1: destination vector 1  
+* Vd2: destination vector 2 
 * \#immd: immediate with 12 bits  
 
 ###Operation
-Add or subtract source from destination and save to destination. 
+Add or subtract source from destination and save to destination. If there is any carry from underflow or overflow, then destination 2 will be set as #0x00000001 for ADC and 0xffffffff for SBC operation.
 
 ###Restrictions  
 ###Condition Flags  
 ###Examples
-    ADD R1 R2 ; R2 = R1 + R2
+    ADC R1 R2 R3; R2 = R1 + R2
     + R1 R2 ; R2 = R1 + R2
     SUB R2 VA ; for each element in VA, subtract R2 from it and store back
     - #0x01 R1; R1 = R1 - 1
