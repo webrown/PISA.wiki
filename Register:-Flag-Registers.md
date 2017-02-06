@@ -27,9 +27,12 @@ In above code, eq bit of all flag registers will be set to 1.
 ##Using Flags
 Every instruction has a condition field that contains a flag condition code.  The instruction will be skipped if the appropriate flag bit is not 1.  In assembly, you can specify this by adding the correct suffix to your command.  If no suffix is listed, the suffix is assumed to be AL.  AL flags are always 1.
 
+For many instructions, you can add an S suffix to prevent the instruction from changing the flags.
+
 ###Example:
     CPY   0x0 VA ; Fill vector A with 0s
     CPYLT 0x1 VA ; Set vector A to 1 wherever the less than flag is set to 1.  Now you have the flag vector!
+
 
 ##Conditional Codes
 No. | Code | Suffix | Group | Description 
