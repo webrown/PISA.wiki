@@ -56,8 +56,6 @@ All instructions run on roughly the same format when translated to machine code.
 
 Registers are encoded by their index.  For example, R6 would be represented as 00110 in machine code.  Note that different behavior occurs when performing operations with vector registers as arguments.  Immediate values are stored directly.
 
-Although arguments always appear in a consistent order in machine code, some instructions will have the second argument in assembly as the small argument in machine code.  TODO : Example of this.
-
 RVE and WVE slightly deviate from this model because they have 3 arguments.  To handle this, the large argument is split into the following:
 * 6-bit Vector Field : Expected to be VA, VB, VC, or VD.
 * 10-bit Index Field : Stores either a register location or an immediate value.
