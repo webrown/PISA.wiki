@@ -117,7 +117,7 @@ If you want to save it as 32 bits, use DIV or MUL
 ***  
 
 #Shift Instructions 
-##LSR, LSL, ROR and RRX Instructions
+##LSR, LSL, ROR and ASR Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
 _op{S}{cond} #imm12 Rd_  
