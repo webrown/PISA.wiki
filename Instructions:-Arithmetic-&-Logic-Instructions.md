@@ -43,7 +43,7 @@ _op{S}{cond} Vd1 Vd2_
 * Vd2: destination vector 2 
 
 ###Operation
-Add or subtract destination1 from destination2 and save to destination2. If there is underflow or overflow, then destination 1 will be set as #0x00000001 for ADC and 0xffffffff for SBC operation.
+Add or subtract destination1 from destination2 and save to destination2. If there is underflow or overflow, then destination 1 will be set as #0x00000001 for ADC and 0x80000000 for SBC operation.  If not destination 1 is set to #x00000000 or 0xffffffff
 
 ###Restrictions  
 ###Condition Flags  
