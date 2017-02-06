@@ -77,6 +77,8 @@ Multiply, divide or modulo source from destination and save to destination.
 For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 bits, use LDIV or LMUL)
  
 ###Restrictions  
+Don't MOD by 0.
+
 ###Condition Flags  
 It will set group E, C, S, and O.
 ###Examples
@@ -102,9 +104,15 @@ Long Multiply, long divide destination1 from destination2 and save to first 32 b
 If you want to save it as 32 bits, use DIV or MUL
  
 ###Restrictions  
+Don't divide by 0.  Ill defined behavior when you have both arguments being the same register.
+
 ###Condition Flags  
 It will set group C, S, and O.
 ###Examples
+    SEQ VA ; Store [0,1,2...63] in VA and VB
+    SEQ VB
+    LMUL VA VB ; Now together, VA and VB have square numbers!  (LMUL was kinda overkill here, VA is a 0 array.)
+    
 
 ***  
 
