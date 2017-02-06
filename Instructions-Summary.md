@@ -1,47 +1,38 @@
 # Instruction Summary
 PISA is loosely based on the ARM ISA.  There are many similar commands between these two.
 
-Instruction | Code
-------------|-------------
-ADD         |  00001
-ADDS        | 000001
-SUB
-* MUL
-* DIV
-* MOD
-* LMUL
-* LDIV
-* LSR
-* LSL
-* ROR
-* RRX
-* AND
-* OR
-* XOR
-* NAND
-* NOR
-* NOT
-* CMP
-
-### Conditional
-* B
-* BL
-
-
-### Memory
-* CPY
-* LOD
-* STO
-* RVE
-* WVE
-
-
-
-### Miscellaneous
-* ARR
-* MVD
-* MVU
-* SEQ
+Group|Instruction | Symbol| #Operands  | Opcode
+-----|------------|------ |-------|----------
+Arith.| ADD       | +| 2| 000001
+Arith.| ADC      | ++| 2|000001
+Arith.|SUB| -|2|000000
+Arith.|SBC| --|2|000000
+Arith.|MUL| *| 2|
+Arith.|LMUL| **|2|
+Arith.|DIV| /|2|
+Arith.|LDIV| //|2|
+Arith.|MOD| %|2|
+Shift|LSR| >>|2|
+Shift|LSL| <<|2|
+Shift|ROR| R>|2|
+Shift|ASR| A>| 2|
+Logic|AND| &|2|
+Logic|OR| \||2|
+Logic|XOR| ^|2|
+Logic|NAND| !&|2|
+Logic|NOR| !\||2|
+Logic|NOT| !|1|
+Cond.|CMP| ==|2|
+Cond.| B| $ |1|
+Memory|CPY| = |2|
+Memory|LOD| ->|2|
+Memory|STO| <-|2|
+Misc.|RVE| NONE|2|
+Misc.|WVE| NONE|2|
+Misc.|ARR| NONE |2|
+Misc.|MVD| NONE|2|
+Misc.|MVU| NONE|2|
+Misc.|SEQ| NONE|1|
 
 ## Machine Code
 All instructions run on roughly the same format when translated to machine code.  Fields are in this order:
