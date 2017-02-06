@@ -194,3 +194,6 @@ Bitwise operation(not) source and save to destination.
 ###Condition Flags  
 It will set group E and S.
 ###Examples
+    NOT VA VB ; VB is now the inverted bits of VA
+    NOT VB VC ; Now VC is a duplicate of VA
+    XOR VA VB ; Now all bits in VB are 1
