@@ -8,7 +8,7 @@ The PISA Pipeline contains 5 stages:
 
 The last three stages have 65 separate paths.  One path is called the Single Data Path (SDP).  The other 64 are the Multiple Data Paths (MDP).  Generally, non-vector instructions are handled by the SDP and vector instructions are handled by the MDP.  When doing long sequences of non-vector instructions, the MDP can be deactivated to save power.  Otherwise, all 65 paths advance in lockstep with each other.  
 
-PISA abides by the Von Neumann architecture, so these instructions are stored in the same memory as the program's variable data is.  Registers and memory addresses both store 32 bits.  There are 4G addresses in memory, which requires 32bit addressing.
+PISA abides by the Von Neumann architecture, so these instructions are stored in the same memory as the program's variable data is.  Registers and memory addresses both store 32 bits.  There are 256M addresses in memory, which requires 28bit addressing.
 
 ## Instruction Fetch
 Gets an instruction from instruction memory.  This instruction will be in machine code.  The address of the instruction to be loaded is in the program counter.
