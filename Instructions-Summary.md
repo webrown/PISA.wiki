@@ -3,6 +3,17 @@ PISA is loosely based on the ARM ISA.  There are many similar commands between t
 
 Group|Instruction | Symbol| #Operands  | Opcode
 -----|------------|------ |-------|----------
+Cond.| B| $ |1| 000000
+Cond.|CMP| ==|2| 000001
+Memory|CPY| = |2|000100
+Memory|LOD| ->|2|000101
+Memory|STO| <-|2|000110
+Misc.|RVE| NONE|2| 001000
+Misc.|WVE| NONE|2| 001001
+Misc.|MVD| NONE|2| 001010
+Misc.|MVU| NONE|2| 001011
+Misc.|ARR| NONE |2| 001100
+Misc.|SEQ| NONE|1| 001101
 Arith.| ADD       | +| 2| 010000 
 Arith.| ADDS      | +.| 2| 010001 
 Arith.| ADC      | ++| 2|010010
@@ -41,25 +52,23 @@ Logic|XOR| ^|2|111000
 Logic|XORS| ^.|2|111001
 Logic|NOT| !|1| 111010
 Logic|NOTS| !.|1| 111011
-Cond.| B| $ |1| 000000
-Cond.|CMP| ==|2| 000001
-Memory|CPY| = |2|000100
-Memory|LOD| ->|2|000101
-Memory|STO| <-|2|000110
-Misc.|RVE| NONE|2| 001000
-Misc.|WVE| NONE|2| 001001
-Misc.|MVD| NONE|2| 001010
-Misc.|MVU| NONE|2| 001011
-Misc.|ARR| NONE |2| 001100
-Misc.|SEQ| NONE|1| 001101
 
 ## Machine Code
+  
+31|30|29|28|27| 26| 25| 24| 23| 22| 21| 20| 19| 18| 17| 16| 15| 14| 13| 12| 11| 10| 09| 08| 07| 06| 05| 04| 03| 02| 01| 00 
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---  
+C | C |C  |C  | I | I | I | I |I | I| T | 1 | 1 | 1 | 1 | 1| 1| 1| 1 | 1| 1| 1 | 1 | 1 | 1 | 1 | 1 |2|2|2|2|2|2
+
+31     28|
+Condition|
+
+
 All instructions run on roughly the same format when translated to machine code.  Fields are in this order:
-* 5-bit Instruction Code : Specifies which instruction this is
+* 6-bit Instruction Code : Specifies which instruction this is
 * 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
 * 1-bit Large Argument Immediate Flag : If 0, the large argument is a register.  If 1, the large argument is an immediate value.
 * 16-bit Large Argument : Enough space to encode a register or an immediate value
-* 6-bit Small Argument : Enough space to encode a register
+* 5-bit Small Argument : Enough space to encode a register
 
 Registers are encoded by their index.  For example, R6 would be represented as 00110 in machine code.  Note that different behavior occurs when performing operations with vector registers as arguments.  Immediate values are stored directly.
 
