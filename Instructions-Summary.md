@@ -64,18 +64,29 @@ C | C |C  |C  | I | I | I | I |I | I| T | 1 | 1 | 1 | 1 | 1| 1| 1| 1 | 1| 1| 1 |
 31     28|
 Condition|
 
+Registers are encoded by their index.  For example, R6 would be represented as 00110 in machine code.  Vector indexes come in alphabetical order after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments.  Immediate values are stored directly.
 
-All instructions run on roughly the same format when translated to machine code.  Fields are in this order:
-* 6-bit Instruction Code : Specifies which instruction this is
+You can determine the machine code format of an instruction based on the number of parameters it has.
+
+### Single Argument
 * 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
+* 6-bit Instruction Code : Specifies which instruction this is
+* 1-bit Argument Immediate Flag : If 0, the argument is a register.  If 1, the argument is an immediate value.
+* 21-bit Argument : Enough space to encode a register or a massive immediate value
+
+### Two Arguments
+* 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
+* 6-bit Instruction Code : Specifies which instruction this is
 * 1-bit Large Argument Immediate Flag : If 0, the large argument is a register.  If 1, the large argument is an immediate value.
 * 16-bit Large Argument : Enough space to encode a register or an immediate value
 * 5-bit Small Argument : Enough space to encode a register
 
-Registers are encoded by their index.  For example, R6 would be represented as 00110 in machine code.  Note that different behavior occurs when performing operations with vector registers as arguments.  Immediate values are stored directly.
+### Three Arguments
+* 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
+* 6-bit Instruction Code : Specifies which instruction this is
+* 1-bit Large Immediate Flag : If 0, the large argument is a register.  If 1, the large argument is an immediate value.
+* 11-bit Large Field : Stores either a register location or an immediate value.
+* 5-bit Middle Field : Enough space to encode a register 
+* 5-bit Small Argument : Enough space to encode a register
 
-RVE and WVE slightly deviate from this model because they have 3 arguments.  To handle this, the large argument is split into the following:
-* 6-bit Vector Field : Expected to be VA, VB, VC, or VD.
-* 10-bit Index Field : Stores either a register location or an immediate value.
 
-For these, the Large Argument Immediate Flag determines if the Index Field is an immediate or not.
