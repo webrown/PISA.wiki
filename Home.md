@@ -22,7 +22,7 @@ Big Endian.
 
 **Total number of registers**  
 308 registers (Check Register section)   
-20 General Registers
-64 x 4 Vector Registers(hidden)
-32 Flag Registers(hidden)
+* 20 General Registers
+* 64 x 4 Vector Registers(hidden)
+* 32 Flag Registers(hidden)
  
