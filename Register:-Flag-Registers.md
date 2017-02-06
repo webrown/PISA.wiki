@@ -32,22 +32,22 @@ Every instruction has a condition field that contains a flag condition code.  Th
     CPYLT 0x1 VA ; Set vector A to 1 wherever the less than flag is set to 1.  Now you have the flag vector!
 
 ##Conditional Codes
-Code | Suffix | Description
------|--------|-------------
-0000 |   EQ   | Equals to Zero
-0001 |   NE   | Not equals to zero
-0010 |   CS   | Carry set
-0011 |   CC   | Carry clear
-0100 |   MI   | Minus/Negative
-0101 |   PL   | Plus/positive
-0110 |   VS   | Overflow
-0111 |   VC   | No overflow
-1000 |   UN   | Undefined
-1001 |   UN   | Undefined
-1010 |   LE   | Less than/equal
-1011 |   GE   | Greater than/equal
-1100 |   LT   | Less than
-1101 |   GT   | Greater than
-1110 |   AL   | Always
-1111 |   UN   | Undefined
+No. | Code | Suffix | Group | Description 
+----|------|--------|-------|-------------
+00  | 0000 |   EQ   |E| Equals to Zero
+01  | 0001 |   NE   |E| Not equals to zero
+02  | 0010 |   CS   |C| Carry set
+03  |0011 |   CC   |C| Carry clear
+04  |0100 |   MI   |S| Minus/Negative
+05  |0101 |   PL   |S| Plus/positive
+06  |0110 |   VS   |O| Overflow
+07  |0111 |   VC   |O| No overflow
+08  |1000 |   UN   |U| Undefined
+09  |1001 |   UN   |U| Undefined
+10  |1010 |   LE   |E| Less than/equal
+11  | 1011 |   GE   |E| Greater than/equal
+12  |1100 |   LT   |E| Less than
+13 |1101 |   GT   |E| Greater than
+14|1110 |   AL   |A| Always
+15|1111 |   UN   |E| Undefined
 
