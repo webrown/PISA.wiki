@@ -3,8 +3,9 @@ PISA is loosely based on the ARM ISA.  There are many similar commands between t
 
 Group|Instruction | Symbol| #Operands  | Opcode
 -----|------------|------ |-------|----------
-Cond.| B| $ |1| 000000
-Cond.|CMP| ==|2| 000001
+Cond.| B| NONE |1| 000000
+Cond.| BL| NONE |1| 000000
+Cond.|CMP| ==|2| 000002
 Memory|CPY| = |2|000100
 Memory|LOD| ->|2|000101
 Memory|STO| <-|2|000110
@@ -56,13 +57,7 @@ Logic|NOTS| !.|1| 111011
 The presence of absence of the S suffix is also encoded in the opcode.
 
 ## Machine Code
-  
-31|30|29|28|27| 26| 25| 24| 23| 22| 21| 20| 19| 18| 17| 16| 15| 14| 13| 12| 11| 10| 09| 08| 07| 06| 05| 04| 03| 02| 01| 00 
----|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---  
-C | C |C  |C  | I | I | I | I |I | I| T | 1 | 1 | 1 | 1 | 1| 1| 1| 1 | 1| 1| 1 | 1 | 1 | 1 | 1 | 1 |2|2|2|2|2|2
-
-31     28|
-Condition|
+![](http://people.umass.edu/youngkyunlee/pic.png)  
 
 Registers are encoded by their index.  For example, R6 would be represented as 00110 in machine code.  Vector indexes come in alphabetical order after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments.  Immediate values are stored directly.
 
