@@ -1,15 +1,17 @@
 #Conditional Instruction
-##B Instructions
+##B and BL Instructions
 ###Syntax
 _op{cond} Rd_  
 _op{cond} label_ 
-_op{cond} \#immd21_ 
+_op{cond} \#immd22_ 
 
 **where:**  
-* op: B
+* op: B or BL
+ + B : Branch
+ + BL : Branch and Link
 * cond: an optional condition  
 * Rd: destination register
-* \#immd: immediate with 21 bits
+* \#immd: immediate with 22 bits
 * label: PC address label
 
 ###Operation
@@ -22,17 +24,23 @@ You do not need to manually find the instruction line number you want to jump to
 Keep the instruction addresses within the proper range.
 Range:
 * B with Rd: 0-256M
-* B with label: 0-2M
+* B with label: 0-4M
 
 ###Condition Flags  
 
 ###Examples
+    BL MYFUNCTION    ; Want to call MYFUNCTION 3 times
+    BL MYFUNCTION    ; Each time we automatically store our PC value to LR
+    BL MYFUNCTION    ; This lets us follow that value back upon returning.
+
+    MYFUNCTION:      ; Label as the beginning of a function
     CPY 0xA R4       ; R4 starts at 10
-    FORLOOPSTART:    ; This is the line we want to jump back to.
+    FORLOOPSTART:    ; Label as the start of a loop
     SUB 0x1 R4       ; Subtract 1 from R4
     BPL FORLOOPSTART ; Jump back if R4 is still positive
+    B LR             ; Return
 
-
+    
 #Compare Instruction
 ##CMP Instruction
 ###Syntax
