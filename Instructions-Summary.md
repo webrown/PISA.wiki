@@ -59,29 +59,13 @@ The presence of absence of the S suffix is also encoded in the opcode.
 ## Machine Code
 ![](http://people.umass.edu/youngkyunlee/pic.png)  
 
-Registers are encoded by their index.  For example, R6 would be represented as 00110 in machine code.  Vector indexes come in alphabetical order after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments.  Immediate values are stored directly.
+###Notation:
+Condition: flags that will decide whether the instruction will be processed in runtime.(Ex. LE, GT, NZ).
+S: If S bit is set(=1), then the operation will affect conditional flag.
+Opcode: see above.
+L: the type of operand. If L = 0, then the type of operand is 16 bits immediate. If L = 1, the type will be either vector line or register.
+Operand #1: Depending on context, operand #1 can be either register, 16 bits immediate, or vector line.
+Operand #2: Operand #2 is either register or a vectorline.
 
-You can determine the machine code format of an instruction based on the number of parameters it has.
-
-### Single Argument
-* 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
-* 6-bit Instruction Code : Specifies which instruction this is
-* 1-bit Argument Immediate Flag : If 0, the argument is a register.  If 1, the argument is an immediate value.
-* 21-bit Argument : Enough space to encode a register or a massive immediate value
-
-### Two Arguments
-* 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
-* 6-bit Instruction Code : Specifies which instruction this is
-* 1-bit Large Argument Immediate Flag : If 0, the large argument is a register.  If 1, the large argument is an immediate value.
-* 16-bit Large Argument : Enough space to encode a register or an immediate value
-* 5-bit Small Argument : Enough space to encode a register
-
-### Three Arguments
-* 4-bit Condition Flags : An instruction will be skipped if its condition is not met.  See the Flag Registers section for more information.
-* 6-bit Instruction Code : Specifies which instruction this is
-* 1-bit Large Immediate Flag : If 0, the large argument is a register.  If 1, the large argument is an immediate value.
-* 11-bit Large Field : Stores either a register location or an immediate value.
-* 5-bit Middle Field : Enough space to encode a register 
-* 5-bit Small Argument : Enough space to encode a register
-
-
+###Register:
+Registers are encoded by their index. For example, R6 would be represented as 00110 in machine code.  Vector indexes come in alphabetical order after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments. Immediate values are stored directly(Check Operand #1)
