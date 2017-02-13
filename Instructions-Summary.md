@@ -15,6 +15,8 @@ Misc.|MVD| NONE|2| 001010
 Misc.|MVU| NONE|2| 001011
 Misc.|ARR| NONE |2| 001100
 Misc.|SEQ| NONE|1| 001101
+Misc. |SUM| NONE|2| 001110
+Misc. |MOE| NONE|2| 001111
 Arith.| ADD       | +| 2| 010000 
 Arith.| ADDS      | +.| 2| 010001 
 Arith.| ADC      | ++| 2|010010
@@ -37,8 +39,8 @@ Shift|LSR| >>|2|101000
 Shift|LSRS| >>.|2|101001
 Shift|LSL| <<|2| 101010
 Shift|LSLS| <<.|2| 101011
-Shift|ROR| R>|2| 101100
-Shift|RORS| R>.|2| 101101
+Shift|ASL| R>|2| 101100
+Shift|ASLS| R>.|2| 101101
 Shift|ASR| A>| 2| 101110
 Shift|ASRS| A>| 2| 101111
 Logic|AND| &|2|110000
@@ -53,6 +55,9 @@ Logic|XOR| ^|2|111000
 Logic|XORS| ^.|2|111001
 Logic|NOT| !|1| 111010
 Logic|NOTS| !.|1| 111011
+Casting |TOI | i | 2| 111100
+Casting |TOF | f | 2| 111101
+
 
 The presence of absence of the S suffix is also encoded in the opcode.
 
