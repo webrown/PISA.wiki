@@ -18,11 +18,11 @@ If the value in Vs[i] is not a proper index of Vd, that particular element of Vd
 ###Restrictions  
 
 ###Examples
-    SEQ VC      ; Vector C now contains [0,1,2,3,4,5... 63]
-    ARR VA  VC  ; ARRanges VA based on the indexes specified by VB.  This did nothing in this particular case.
-    MUL 0x2 VC  ; Vector C now contains [0,2,4,6,8,10...126]
-    ARR VA  VC  ; A0 is unchanged, A1 is replaced by whatever was in A[2], A[2] is replaced by whatever was in A[4], and so on.
-                ; A[32]-A[63] are also unchanged, as C[32]-C[63] are greater than 63.
+    SEQ V2      ; Vector 2 now contains [0,1,2,3,4,5... 63]
+    ARR V2  V0  ; ARRanges V0 based on the indexes specified by V2.  This did nothing in this particular case.
+    MUL 0x2 V2  ; Vector 2 now contains [0,2,4,6,8,10...126]
+    ARR V2  V0  ; V0[0] is unchanged, V0[1] is replaced by whatever was in V0[2], and so on.
+                ; V0[32]-V0[63] are also unchanged, as V2[32]-V2[63] are greater than 63.
 
 ##MVD and MVU Instructions
 ###Syntax
@@ -47,7 +47,7 @@ Unspecified behavior when two elements are shifted to the same index.
 
 ###Condition Flags  
 ###Examples
-    MVU VA VB ; Shift all values right in VA up by an amount specified by VB
+    MVU V0 V1 ; Shift all values right in V1 up by an amount specified by V0
 
 
 ##SEQ Instruction
@@ -65,7 +65,10 @@ Fill all registers in Vs with a sequence from 0 to 63, such that X[0] will be gi
 ###Restrictions  
 ###Condition Flags  
 ###Examples
-    SEQ VB ; Set VB to [0,1,2,3,4...63]
+    SEQ V0       ; Set V0 to [0,1,2,3,4...63]
+    MUL #0d-1 V0 ; V0 is [0, -1, -2...]
+    ADD #0d63 V0 ; V0 is [63, 62... 0]
+    ARR V0 V1    ; Reverse the order of V1
 
 ##RVE Instruction
 ###Syntax
@@ -88,8 +91,8 @@ Reads a Vector Element and writes it in a register.  The index stated by rs is t
 ###Condition Flags
 
 ###Examples
-    RVE VA #0x3 R4 ; Load the contents of A[3] into register R4
-    RVE VB R4 R5   ; Put B[i] in R5, where i is the index taken from register A[3]
+    RVE V0 #0x3 R4 ; Load the contents of V0[3] into register R4
+    RVE V1 R4 R5   ; Put V1[i] in R5, where i is the index taken from register V0[3]
 
 ##WVE Instruction
 ###Syntax
@@ -112,9 +115,9 @@ Writes a value into a Vector Element.  The index stated by rd is taken modulo 64
 ###Condition Flags
 
 ###Examples
-    RVE VA #0x3F R4 ; Load the contents of A[63] into register R4
+    RVE V0 #0x3F R4 ; Load the contents of V0[63] into register R4
     ADD 0x1 R4      ; Increment the value by 1
-    WVE R4 VA 0x3F  ; Store the incremented value
+    WVE R4 V0 0x3F  ; Store the incremented value
 
 
 
@@ -140,7 +143,7 @@ Adds/multiplies all elements in a vector and puts the result in the output regis
 It will set group S, and O.
 ###Examples
     CPY #0d1 V0 ; Copy 1s into all elements of V0.  Recall that there are 64 elements in V0.
-    SOE V0 R2 ; R2 now has 64 in it.
+    SOE V0 R2   ; R2 now has 64 in it.
 
 
 # Casting
