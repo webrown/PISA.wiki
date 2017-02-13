@@ -45,8 +45,8 @@ No. | Code | Suffix | Group | Description
 05  |0101 |   PL   |S| Plus/positive
 06  |0110 |   VS   |O| Overflow
 07  |0111 |   VC   |O| No overflow
-08  |1000 |   UN   |U| Undefined
-09  |1001 |   UN   |U| Undefined
+08  |1000 |   DZ   |D| Divide by 0
+09  |1001 |   NZ   |D| Not Divide by 0
 10  |1010 |   LE   |E| Less than/equal
 11  | 1011 |   GE   |E| Greater than/equal
 12  |1100 |   LT   |E| Less than
