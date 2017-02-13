@@ -68,4 +68,4 @@ Operand #1: Depending on context, operand #1 can be either register, 16 bits imm
 Operand #2: Operand #2 is either register or a vectorline.
 
 ###Register:
-Registers are encoded by their index. For example, R6 would be represented as 00110 in machine code.  Vector indexes come in alphabetical order after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments. Immediate values are stored directly(Check Operand #1)
+Registers are encoded by their index. For example, R6 would be represented as 00110 in machine code.  Vector indexes come in the order V0, V1, V2, V3, V4, V5, and V6 after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments. Immediate values are stored directly in the instruction (Check Operand #1).
