@@ -36,6 +36,7 @@ Big Endian.
 
 * 32 Flag Registers(Not directly accessible)
 
-**Total number of instructions**
-64 instructions (Check Instruction section)
- 
+* Instructions
+ * 2 addressing architecture
+ * 64 instructions (Check Instruction section)
+
