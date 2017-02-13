@@ -8,11 +8,12 @@ YoungKyun Lee(youngkyunlee@umass.edu)
 GPU-like CPU, we will have modified version of 32 ALU units to compute vector per one instruction.
 
 **Architecture:**  
-Von Newman Architecture (Princeton)  
+Von Neumann Architecture (Princeton)  
 Data and instruction will be stored in same memory.
 
 **Word size:**  
-32 bits(=4 bytes)  
+1 word = 32 bits = 4 bytes 
+PISA uses word addressing.
 
 **Endian:**  
 Big Endian.  
@@ -22,13 +23,19 @@ Big Endian.
 
 **Total number of registers**  
 308 registers (Check Register section)   
-* 20 General Registers
-* 64 x 4 Vector Registers(hidden)
-* 32 Flag Registers(hidden)
+* 20 Scalar Registers
+ * 4 Integer Return Registers
+ * 4 Integer General Register
+ * 4 Floating Return Registers
+ * 4 Floating General Register
+ * 4 Special Registers (Integer Registers)
 
-**Total number of vector lines**  
-4 - 12 vector lines
+* 8 64-Word Vector Registers
+  * 4 Integer Vector Register 
+  * 4 Floating Vector Register 
 
-**Total number of instructions**  
-32 - 64 instructions (Check Instruction section)
+* 32 Flag Registers(Not directly accessible)
+
+**Total number of instructions**
+64 instructions (Check Instruction section)
  
