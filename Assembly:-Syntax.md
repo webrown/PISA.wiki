@@ -25,6 +25,7 @@ Instruction has to be at the start of a line.
 Instruction can have conditional keywords(see Flag Register) immediately after the last letter of the instruction.  
 Some instructions have two ways of writing them.
 Most instruction as following syntax: INSTRUCTION{CONDITION} op1 op2  
+If an instruction allows the S suffix, that means that the instruction will only modify the flags if the S suffix is used.
 
 ###Examples:
     ADDLE V1 V2 ;is an instruction
