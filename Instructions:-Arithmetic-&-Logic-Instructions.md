@@ -43,7 +43,7 @@ _op{S}{cond} Vd1 Vd2_
 * Vd2: destination vector 2 
 
 ###Operation
-Add or subtract destination1 from destination2 and save to destination2. If there is underflow or overflow, then destination 1 will be set as #0x00000001 for ADC and 0x80000000 for SBC operation.  If not destination 1 is set to #x00000000 or 0xffffffff
+The purpose of this operation is to more elegantly support addition greater than 32 bits.  Add or subtract destination1 from destination2 and save to destination2. If there is underflow or overflow, then destination 1 will be set as #0x00000001 for ADC and 0x80000000 for SBC operation.  If not destination 1 is set to #x00000000 or 0xffffffff.  The result in the source register can be used as a carry in to another addition.
 
 ###Restrictions  
 ###Condition Flags  
@@ -75,12 +75,11 @@ _op{S}{cond} Vs Vd_
 ###Operation
 Multiply, divide or modulo source from destination and save to destination.  
 For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 bits, use LDIV or LMUL)
- 
+
 ###Restrictions  
-Don't MOD by 0.
 
 ###Condition Flags  
-It will set group E, C, S, and O.
+It will set group E, C, S, O, and D. 
 ###Examples
     SEQ VA     ; VA is [0,1,2,3,4...63]
     MOD 0x2 VA ; VA is now [0,1,0,1,0,1...]
@@ -100,14 +99,13 @@ _op{S}{cond} Vd1 Vd2_
 * Vd2: destination vector2   
 
 ###Operation
-Long Multiply, long divide destination1 from destination2 and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.
-If you want to save it as 32 bits, use DIV or MUL
+Long Multiply, long divide destination1 from destination2 and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.  If the source and destination register are the same, it is simply set to 1.
+If you want to save it as 32 bits, use DIV or MUL.
  
 ###Restrictions  
-Don't divide by 0.  Ill defined behavior when you have both arguments being the same register.
 
 ###Condition Flags  
-It will set group C, S, and O.
+It will set group C, S, O, and D.
 ###Examples
     SEQ VA ; Store [0,1,2...63] in VA and VB
     SEQ VB
@@ -117,7 +115,7 @@ It will set group C, S, and O.
 ***  
 
 #Shift Instructions 
-##LSR, LSL, ROR and ASR Instructions
+##LSR, LSL, ASL and ASR Instructions
 ###Syntax
 _op{S}{cond} Rs Rd_  
 _op{S}{cond} #imm16 Rd_  
@@ -126,11 +124,11 @@ _op{S}{cond} #imm16 Vd_
 _op{S}{cond} Vs Vd_  
 
 **where:**  
-* op: ASR, LSR, LSL or ROR
+* op: ASR, LSR, LSL or ASL
   + ASR: arithmetic shift right
   + LSR: logical shift right
   + LSL: logical shift left
-  + ROR: rotate right
+  + ASL: arithmetic shift left
 * S: an optional suffix  
 * cond: an optional condition  
 * Rs: source register  
