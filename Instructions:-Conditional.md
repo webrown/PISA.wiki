@@ -23,7 +23,7 @@ You do not need to manually find the instruction line number you want to jump to
 ###Restrictions  
 Keep the instruction addresses within the proper range.
 Range:
-* B with Rd: 0-256M
+* B with Rd: 0-4G
 * B with label: 0-4M
 
 ###Condition Flags  
