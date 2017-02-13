@@ -23,7 +23,7 @@ Vector can be represented as following:
 Instruction has to be either all upper case letters or lower case letters.  
 Instruction has to be at the start of a line.  
 Instruction can have conditional keywords(see Flag Register) immediately after the last letter of the instruction.  
-Some instructions have two ways of notation them.
+Some instructions have two ways of writing them.
 Most instruction as following syntax: INSTRUCTION{CONDITION} op1 op2  
 
 ###Examples:
