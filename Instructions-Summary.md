@@ -15,7 +15,7 @@ Misc.|MVD| NONE|2| 001010
 Misc.|MVU| NONE|2| 001011
 Misc.|ARR| NONE |2| 001100
 Misc.|SEQ| NONE|1| 001101
-Misc. |SUM| NONE|2| 001110
+Misc. |SOE| NONE|2| 001110
 Misc. |MOE| NONE|2| 001111
 Arith.| ADD       | +| 2| 010000 
 Arith.| ADDS      | +.| 2| 010001 
