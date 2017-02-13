@@ -115,3 +115,61 @@ Writes a value into a Vector Element.  The index stated by rd is taken modulo 64
     RVE VA #0x3F R4 ; Load the contents of A[63] into register R4
     ADD 0x1 R4      ; Increment the value by 1
     WVE R4 VA 0x3F  ; Store the incremented value
+
+
+
+
+#Reduction Instructions 
+##MOE and SOE Instructions
+###Syntax
+_op{S}{cond} Vs Rd_  
+
+**where:**  
+* op: MOE or SOE
+  + MOE: Multiplication Of Elements
+  + SOE: Sum of Elements
+* S: an optional suffix  
+* cond: an optional condition  
+* Rd: destination register  
+* Vs: source vector register  
+
+###Operation
+Adds/multiplies all elements in a vector and puts the result in the output register.
+###Restrictions
+###Condition Flags  
+It will set group S, and O.
+###Examples
+    CPY #0d1 V0 ; Copy 1s into all elements of V0.  Recall that there are 64 elements in V0.
+    SOE V0 R2 ; R2 now has 64 in it.
+
+
+# Casting
+##TOI and TOF
+###Syntax
+_op{cond} Rs Rd_  
+_op{cond} Vs Vd_  
+
+**where:**  
+* op: TOI or TOF
+  + TOI: convert TO Integer
+  + TOF: convert TO Float
+
+* cond: an optional condition  
+* Rs: source register  
+* Rd: destination register  
+* Vs: source vector  
+* Vd: destination vector  
+
+###Operation
+Converts value in source into an integer by rounding down or a float and places the result in destination.  Source does not mutate.
+
+These instructions do not change the type of the destination.  For example, you can use TOI to place an integer into a floating point register, but the bits of that integer will be interpreted as a float if an operation such as addition is done on it.
+
+###Restrictions
+###Condition Flags  
+###Examples
+    CPY #0d1.15 R12 ; Store 1.15 into floating point register 12
+    MUL #0d2 R12    ; Double R12 (now it's 2.3)
+    TOI R12 R4      ; Place the integer version of R12 into R4.  Now R4 contains 2
+    TOF R4 R12      ; Place the rounded-down 2 back into R12.
+    MUL #0d2 R12    ; R12 now contains 4.0
