@@ -2,7 +2,7 @@
 #Register Summary
 * There are only 28 accessible register names.
 * Every scalar register or vector element contains 32 bits of data.  32 bits is 1 word.
-* Every register is either floating point or integer.  For a few exceptions, instructions are a no-op when done between a floating point register and an integer register.
+* Every register is either floating point or integer.  In some cases, instructions are a no-op when done between a floating point register and an integer register.
 * Compositions
  + 20 Scalar Registers
    * This includes 8 return registers and 8 general registers.
