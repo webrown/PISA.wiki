@@ -20,6 +20,8 @@ BL operation copy the address of next PC to LR.
 
 You do not need to manually find the instruction line number you want to jump to; you can use a label instead as shown below.
 
+B and BL instructions are frequently conditional.  For a listing of all condition flags that can be used, see Flag Registers.
+
 ###Restrictions  
 Keep the instruction addresses within the proper range.
 Range:
