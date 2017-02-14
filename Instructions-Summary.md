@@ -74,3 +74,6 @@ Operand #2: Operand #2 is either register or a vectorline.
 
 ###Register:
 Registers are encoded by their index. For example, R6 would be represented as 00110 in machine code.  Vector indexes come in the order V0, V1, V2, V3, V4, V5, and V6 after the general registers.  Note that different behavior occurs when performing operations with vector registers as arguments. Immediate values are stored directly in the instruction (Check Operand #1).
+
+###Instruction type:
+The types of instructions will be decided based upon the destination register. If the destination register is a float register, then float computation will occur on the operands. Similarly, if the destination register is an integer register, then integer computation will occur on the operands. If user mix up the float and integer register, then the compiler will produce no operation instruction. 
