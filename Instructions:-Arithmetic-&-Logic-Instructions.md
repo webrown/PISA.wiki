@@ -25,7 +25,7 @@ It will set group E, C, S and O.
 ###Examples
     ADD R1 R2  ; R2 = R1 + R2
     + R1 R2    ; R2 = R1 + R2
-    SUB R2 VA  ; for each element in VA, subtract R2 from it and store back
+    SUB R2 V0  ; for each element in V0, subtract R2 from it and store back
     - #0x01 R1 ; R1 = R1 - 1
 
 ##ADC(++) and SBC(--) Instructions
@@ -50,8 +50,8 @@ The purpose of this operation is to more elegantly support addition greater than
 It will set group E, C, S and O.
 ###Examples
     ADC R1 R2   ; R1:R2 = R1 + R2
-    + VA VB     ; for i in range(0, 64): RAi: RBi = RBi + RAi
-    SUB VB VA   ; for i in range(0, 64): RBi: RAi = RAi - RBi
+    + V1 V2     ; for i in range(0, 64): R1i: R2i = R2i + R1i
+    SUB V2 V1   ; for i in range(0, 64): R2i: R1i = R1i - R2i
     - R4 R1     ; R4:R1 = R1 - R4
 
 ##MUL, DIV and MOD Instructions
@@ -81,8 +81,8 @@ For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 
 ###Condition Flags  
 It will set group E, C, S, O, and D. 
 ###Examples
-    SEQ VA     ; VA is [0,1,2,3,4...63]
-    MOD 0x2 VA ; VA is now [0,1,0,1,0,1...]
+    SEQ V0     ; V0 is [0,1,2,3,4...63]
+    MOD 0x2 V0 ; V0 is now [0,1,0,1,0,1...]
 
 ##LMUL or LDIV Instructions
 ###Syntax
@@ -107,9 +107,9 @@ If you want to save it as 32 bits, use DIV or MUL.
 ###Condition Flags  
 It will set group C, S, O, and D.
 ###Examples
-    SEQ VA ; Store [0,1,2...63] in VA and VB
-    SEQ VB
-    LMUL VA VB ; Now together, VA and VB have square numbers!  (LMUL was kinda overkill here, VA is a 0 array.)
+    SEQ V0 ; Store [0,1,2...63] in VA and VB
+    SEQ V1
+    LMUL V1 V2 ; Now together, V1 and V2 have square numbers!  (LMUL was kinda overkill here, V1 is a 0 array.)
     
 
 ***  
@@ -145,9 +145,9 @@ shift destination left or right by source and save to destination.
 It will set group S, and O.
 ###Examples
     CPY 0xFFFF R5 ; Fill lower 16 bits of R5 with 1s.
-    CPY 0xFFFFFFFF R6
+    CPY 0xFFFF R6
     LSL 0x10 R5 ; Now R5 has 1s in only the 16 upper bits.
-    OR R5 R6 ; Now R5 is completely filled with 1s.
+    OR R5 R6 ; Now R6 is completely filled with 1s.
 
 
 ***  
@@ -178,9 +178,9 @@ Bitwise operation(and, or, xor, nand, nor) source and destination and save to de
 ###Condition Flags  
 It will set group E and S.
 ###Examples
-    CPY 0x1 VA ; VA is [1,1,1,1,1...] (1 = 00000001)
-    CPY 0x4 VB ; VB is [4,4,4,4,4...] (4 = 00000100)
-    OR  VA  VB ; VB is [5,5,5,5,5...] (5 = 00000101)
+    CPY 0x1 V0 ; V0 is [1,1,1,1,1...] (1 = 00000001)
+    CPY 0x4 V1 ; V1 is [4,4,4,4,4...] (4 = 00000100)
+    OR  V0  V1 ; V1 is [5,5,5,5,5...] (5 = 00000101)
 
 ***
 
@@ -207,6 +207,6 @@ Bitwise operation(not) source and save to destination.
 ###Condition Flags  
 It will set group E and S.
 ###Examples
-    NOT VA VB ; VB is now the inverted bits of VA
-    NOT VB VC ; Now VC is a duplicate of VA
-    XOR VA VB ; Now all bits in VB are 1
+    NOT V0 V1 ; V1 is now the inverted bits of V0
+    NOT V1 V2 ; Now V2 is a duplicate of V0
+    XOR V0 V1 ; Now all bits in V1 are 1
