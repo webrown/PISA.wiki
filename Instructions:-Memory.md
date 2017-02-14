@@ -25,10 +25,10 @@ Copy values from source to destination.  Can also be used to load an immediate v
 
 ###Examples
     CPY #0x02 R3 ; R3 is set to 2
-    CPY R3 A2    ; A2 is set to 2 
-    CPY A2 VA    ; Every register of vector A is set to 2
-    CPY A0 #0x03 ; A2 is set to 3
-    CPY VA VB    ; B0 is set to 3, B1-B63 are set to 2
+    CPY R3 R4    ; A4 is set to 2 
+    CPY R4 V1    ; Every register of vector 1 is set to 2
+    CPY #0x03 V0 ; All elements in vector 0 are set to 3
+    CPY V0 V1    ; All elements in vectors 0 and 1 are not set to 3
 
 ##LOD Instruction
 ###Syntax
@@ -43,16 +43,16 @@ _op{cond} rs Vd_
 * Vd: destination vector
 
 ###Operation
-Load contents of memory address specified in source register into destination.
+Load contents of memory address specified in source register into destination.  If the requested address is inaccessible, loads 0 instead.
 
 ###Restrictions
 
 ###Condition Flags
 
 ###Examples
-    CPY #0x03 A13 ; Copy 3 into A13 register
-    LOD A13 A14   ; Copy whatever word is at address 0x03 into register A14
-    LOD A13 VB    ; Copy the word at 0x03 and 63 addresses beyond that into vector B
+    CPY #0x03 R7  ; Copy 3 into R7 register
+    LOD R7 R12    ; Copy whatever word is at address 0x03 into floating point register R12
+    LOD R7 V1     ; Copy the word at 0x03 and 63 addresses beyond that into vector 1
 
 
 
@@ -76,9 +76,11 @@ Store values at source into memory address specified in destination register.
 
 ###Condition Flags
 ###Examples
-    CPY #0x02A A42 ; Copy 0x02A into A42 register
-    CPY #0x13A B52 ; Copy 0x13A into B42 register
-    STO B52    A42 ; Store 0x13A into address 0x02A
+    CPY #0x02A R6    ; Copy 0x02A into R6 register
+    CPY #0d-44.4 R13 ; Copy -44.4 into R13 floating point register
+    STO R13 R6       ; Store -44.4 into address 0x02A.
+    LOD R6 R5        ; Uh oh!  Just loaded -44.4 encoded in floating point into an int register!
+                     ; If I used it in an arithmetic operation like ADD, I might be surprised by the result!
     
 
 
