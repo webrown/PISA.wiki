@@ -7,31 +7,33 @@ Every flag register can store the status for two registers, one with the first h
   
 Within this document, FLAGX represents Xth flag register and this will store status information for 2Xth and 2X+1th vector registers.
 
-##Non-vector Operation
+##Scalar Operation
 The first 16 bits of FLAG0 will store the status change of any operation that doesn't involve vectors.
  
     CPY #0x0001 R5 ; copy 1 to register #5
     CMP #0X0001 R5 ; compare the value stored in register 5 with 1.
+    BNE NOTGOINGHERE
+    BEQ GOINGHERE
 
 In above code, eq bit of the first half of FLAG0 will be set to 1.  The other eq flags will not be changed.
 
 ##Vector Operation
-One flag register will contain the status information for two vector registers in one operation. The first 16 bits of flag register will store the status information of of one vector, and other 16 bits will store the status information of another vector. More precisely, the result of an operation involving VA[X] and VB[X] will be stored in FLAG(floor(X/2))
+One flag register will contain the status information for two vector registers in one operation. The first 16 bits of flag register will store the status information of of one vector, and other 16 bits will store the status information of another vector. More precisely, the result of an operation involving V0[X] and V1[X] will be stored in FLAG(floor(X/2))
 
 All flag registers will store the status change of any operation that involve vectors, if the operations change the status. 
 
-    CPY #0x0001 VA ; copy 1 to all registers in vector line A.
-    CMP #0X0001 VA ; compare every registers in vector line A with 1.
+    CPY #0x0001 V0 ; copy 1 to all registers in vector line 0.
+    CMP #0X0001 V0 ; compare every registers in vector line 0 with 1.
 In above code, eq bit of all flag registers will be set to 1.
 
 ##Using Flags
 Every instruction has a condition field that contains a flag condition code.  The instruction will be skipped if the appropriate flag bit is not 1.  In assembly, you can specify this by adding the correct suffix to your command.  If no suffix is listed, the suffix is assumed to be AL.  AL flags are always 1.
 
-For many instructions, you can add an S suffix to prevent the instruction from changing the flags.
+For many instructions, an S suffix is needed to allow the instruction to change the flags.
 
 ###Example:
-    CPY   0x0 VA ; Fill vector A with 0s
-    CPYLT 0x1 VA ; Set vector A to 1 wherever the less than flag is set to 1.  Now you have the flag vector!
+    CPY   0x0 V0 ; Fill vector A with 0s
+    CPYLT 0x1 V0 ; Set vector 0 to 1 wherever the less than flag is set to 1.  Now you have the flag vector!
 
 
 ##Conditional Codes
