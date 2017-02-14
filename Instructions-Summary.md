@@ -62,7 +62,7 @@ Casting |TOF | f | 2| 111101
 The presence of absence of the S suffix is also encoded in the opcode.
 
 ## Machine Code
-![](http://people.umass.edu/youngkyunlee/pic.png)  
+![](http://people.umass.edu/youngkyunlee/pic2.png)  
 
 ###Notation:
 Condition: flags that will decide whether the instruction will be processed in runtime.(Ex. LE, GT, NZ).
