@@ -19,7 +19,7 @@ PISA uses word addressing.
 Big Endian.  
 
 **Memory size**  
-256MB (2^28 addressing space)
+4GB (2^32 addressing space)
 
 **Total number of registers**  
 308 registers (Check Register section)   
