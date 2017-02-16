@@ -46,6 +46,7 @@ _op{S}{cond} Vd1 Vd2_
 The purpose of this operation is to more elegantly support addition greater than 32 bits.  Add or subtract destination1 from destination2 and save to destination2. If there is underflow or overflow, then destination 1 will be set as #0x00000001 for ADC and 0x80000000 for SBC operation.  If not destination 1 is set to #x00000000 or 0xffffffff.  The result in the source register can be used as a carry in to another addition.
 
 ###Restrictions  
+This instruction is a no-op if the source or destination is a float and the other is an integer.
 ###Condition Flags  
 It will set group E, C, S and O.
 ###Examples
@@ -77,7 +78,7 @@ Multiply, divide or modulo source from destination and save to destination.
 For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 bits, use LDIV or LMUL)
 
 ###Restrictions  
-
+This instruction is a no-op if the source or destination is a float and the other is an integer.
 ###Condition Flags  
 It will set group E, C, S, O, and D. 
 ###Examples
@@ -103,7 +104,7 @@ Long Multiply, long divide destination1 from destination2 and save to first 32 b
 If you want to save it as 32 bits, use DIV or MUL.
  
 ###Restrictions  
-
+This instruction is a no-op if the source or destination is a float.
 ###Condition Flags  
 It will set group C, S, O, and D.
 ###Examples
@@ -141,6 +142,7 @@ _op{S}{cond} Vs Vd_
 shift destination left or right by source and save to destination. 
 
 ###Restrictions  
+This instruction is a no-op if the source or destination is a float.
 ###Condition Flags  
 It will set group S, and O.
 ###Examples
@@ -174,7 +176,9 @@ _op{S}{cond} Vs Vd_
 ###Operation
 Bitwise operation(and, or, xor, nand, nor) source and destination and save to destination. 
 
-###Restrictions  
+###Restrictions
+This instruction is a no-op if the source or destination is a float.
+  
 ###Condition Flags  
 It will set group E and S.
 ###Examples
@@ -204,6 +208,8 @@ _op{S}{cond} Vs Vd_
 Bitwise operation(not) source and save to destination. 
 
 ###Restrictions  
+This instruction is a no-op if the source or destination is a float.
+
 ###Condition Flags  
 It will set group E and S.
 ###Examples
