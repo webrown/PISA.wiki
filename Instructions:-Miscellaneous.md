@@ -16,7 +16,7 @@ In C, this would look something like Vd[i] = Vd[Vs[i]] for each i.
 If the value in Vs[i] is not a proper index of Vd, that particular element of Vd will not be overwritten.
 
 ###Restrictions  
-
+This instruction is a no-op if the source is a float.  Floating point indexes don't make sense!
 ###Examples
     SEQ V2      ; Vector 2 now contains [0,1,2,3,4,5... 63]
     ARR V2  V0  ; ARRanges V0 based on the indexes specified by V2.  This did nothing in this particular case.
@@ -44,6 +44,7 @@ In C, this would look something like Vd[(i-Vs[i]) % 64] = Vd[i] for each i (MVD)
 
 ###Restrictions  
 Unspecified behavior when two elements are shifted to the same index.
+This instruction is a no-op if the source is a float.
 
 ###Condition Flags  
 ###Examples
@@ -87,7 +88,7 @@ _op{cond} Vs rs rd_
 Reads a Vector Element and writes it in a register.  The index stated by rs is taken modulo 64.
 
 ###Restrictions
-
+This instruction is a no-op if rs is a float.
 ###Condition Flags
 
 ###Examples
@@ -111,6 +112,7 @@ _op{cond} rs Vd rd_
 Writes a value into a Vector Element.  The index stated by rd is taken modulo 64.
 
 ###Restrictions
+This instruction is a no-op if rd is a float.
 
 ###Condition Flags
 
@@ -139,6 +141,7 @@ _op{S}{cond} Vs Rd_
 ###Operation
 Adds/multiplies all elements in a vector and puts the result in the output register.
 ###Restrictions
+This instruction is a no-op if the source or destination is a float and the other is an integer.
 ###Condition Flags  
 It will set group S, and O.
 ###Examples
@@ -169,6 +172,7 @@ Converts value in source into an integer by rounding down or a float and places 
 These instructions do not change the type of the destination.  For example, you can use TOI to place an integer into a floating point register, but the bits of that integer will be interpreted as a float if an operation such as addition is done on it.
 
 ###Restrictions
+None, this instruction allows the source and destination to be floats or integers and does not require them to be the same type.  Be very careful.
 ###Condition Flags  
 ###Examples
     CPY #0d1.15 R12 ; Store 1.15 into floating point register 12
