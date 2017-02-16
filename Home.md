@@ -5,7 +5,7 @@ Walter Brown(webrown@umass.edu)
 YoungKyun Lee(youngkyunlee@umass.edu)
 
 **Purpose:**  
-GPU-like CPU, we will have modified version of 64 ALU units to compute vector per one instruction.
+GPU-like CPU, we will have modified version of 65 ALU units to compute vector per one instruction.
 
 **Architecture:**  
 Von Neumann Architecture (Princeton)  
