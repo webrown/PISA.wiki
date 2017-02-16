@@ -35,8 +35,7 @@ Big Endian.
   * 4 Floating Vector Register 
 
 * 32 Flag Registers(Not directly accessible)
-
-* Instructions
+**Total Instructions**  
  * 2 addressing architecture
  * 64 instructions (Check Instruction section)
 
