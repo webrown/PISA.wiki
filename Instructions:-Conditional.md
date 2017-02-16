@@ -66,6 +66,8 @@ _op{cond} Vs1 Vs2_
 Compare source and destination and change the status flag accordingly.
 
 ###Restrictions  
+This instruction is a no-op if the source or destination is a float and the other is an integer.
+
 ###Condition Flags  
 It will set group E.
 ###Examples
