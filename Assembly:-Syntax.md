@@ -1,9 +1,10 @@
 #Assembly Syntax
 ##Variable
 ###Immediate: 
-There are three ways to represent immediate values:
+There are four ways to represent immediate values:
 * #0b(binary number)
 * #0d(decimal number)
+* #(decimal number)
 * #0x(hexadecimal number)
 
 ###Register:  
