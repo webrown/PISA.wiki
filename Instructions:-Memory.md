@@ -20,7 +20,7 @@ _op{cond} rs Vd_
 Copy values from source to destination.  Can also be used to load an immediate value into a destination.  If the source is a register and the destination is a vector, value in the register is written to every register of the vector.
 
 ###Restrictions
-
+None, you can even use this instruction to move the contents of a floating point register into a integer register and vice versa.  Do so at your own peril.
 ###Condition Flags
 
 ###Examples
@@ -46,7 +46,7 @@ _op{cond} rs Vd_
 Load contents of memory address specified in source register into destination.  If the requested address is inaccessible, loads 0 instead.
 
 ###Restrictions
-
+This instruction is a no-op if the source is a float.
 ###Condition Flags
 
 ###Examples
@@ -72,7 +72,7 @@ _op{cond} Vs rd_
 Store values at source into memory address specified in destination register.
 
 ###Restrictions
-
+This instruction is a no-op if the destination is a float.
 
 ###Condition Flags
 ###Examples
