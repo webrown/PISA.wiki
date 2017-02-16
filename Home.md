@@ -22,7 +22,7 @@ Big Endian.
 4GB (2^32 addressing space)
 
 **Total number of registers**  
-308 registers (Check Register section)   
+564 registers (Check Register section)   
 * 20 Scalar Registers
  * 4 Integer Return Registers
  * 4 Integer General Register
