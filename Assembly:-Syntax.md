@@ -34,7 +34,7 @@ If an instruction allows the S suffix, that means that the instruction will only
     addLE V1 V2 ;is not an instruction
 
 ##Label
-Any label has to be composed of only lower case and _ and end with ":". 
+Any label has to be composed of only letters and _ and end with ":". 
 Label has to be at the start of a line.
 
 
@@ -42,7 +42,7 @@ Label has to be at the start of a line.
     this_is_label:
     this is not label:
     aaa: ;is a label
-    Aaa: ;is not a label
+    Aaa: ;is a label
 
 
 ##Comment
