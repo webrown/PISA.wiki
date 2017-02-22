@@ -1,4 +1,5 @@
 #Architecture Overview
+![](http://people.umass.edu/youngkyunlee/alus.png)  
 The PISA Pipeline contains 5 stages:
 * Instruction Fetch (IF)
 * Decode (DE)
