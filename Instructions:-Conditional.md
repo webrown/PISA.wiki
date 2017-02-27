@@ -1,9 +1,9 @@
 #Conditional Instruction
 ##B and BL Instructions
 ###Syntax
-_op{cond} Rd_  
-_op{cond} label_ 
-_op{cond} \#immd22_ 
+_{cond} op Rd_  
+_{cond} op label_ 
+_{cond} op \#immd22_ 
 
 **where:**  
 * op: B or BL
@@ -39,18 +39,18 @@ Range:
     CPY 0xA R4       ; R4 starts at 10
     FORLOOPSTART:    ; Label as the start of a loop
     SUB 0x1 R4       ; Subtract 1 from R4
-    BPL FORLOOPSTART ; Jump back if R4 is still positive
+    PL B FORLOOPSTART ; Jump back if R4 is still positive
     B LR             ; Return
 
     
 #Compare Instruction
 ##CMP Instruction
 ###Syntax
-_op{cond} Rs1 Rs2_  
-_op{cond} #imm16 Rs1_  
-_op{cond} Rs1 Vs1_  
-_op{cond} #imm16 Vs1_  
-_op{cond} Vs1 Vs2_  
+_{cond} op Rs1 Rs2_  
+_{cond} op #imm16 Rs1_  
+_{cond} op Rs1 Vs1_  
+_{cond} op #imm16 Vs1_  
+_{cond} op Vs1 Vs2_  
 
 **where:**  
 * op: CMP
@@ -71,8 +71,8 @@ This instruction is a no-op if the source or destination is a float and the othe
 ###Condition Flags  
 It will set group E.
 ###Examples
-    CPY 0x0 R4       ; R4 starts at 0
-    FORLOOPSTART:    ; This is the line we want to jump back to.
-    ADD 0x1 R4       ; Add 1 to R4
-    CMP 0xA R4       ; Get flags, is 10 greater than R4?
-    BGT FORLOOPSTART ; Jump back if 10 is still greater than R4.
+    CPY 0x0 R4        ; R4 starts at 0
+    FORLOOPSTART:     ; This is the line we want to jump back to.
+    ADD 0x1 R4        ; Add 1 to R4
+    CMP 0xA R4        ; Get flags, is 10 greater than R4?
+    GT B FORLOOPSTART ; Jump back if 10 is still greater than R4.
