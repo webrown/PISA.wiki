@@ -1,7 +1,7 @@
 #Miscellaneous Instructions
 ##ARR Instruction
 ###Syntax
-op{cond} Vs Vd
+_{cond} op Vs Vd_
 
 **where:**  
 * op: ARR 
@@ -26,9 +26,9 @@ This instruction is a no-op if the source is a float.  Floating point indexes do
 
 ##MVD and MVU Instructions
 ###Syntax
-_op{cond} Vs Vd_  
-_op{cond} Rs Vd_  
-_op{cond} #imm16 Vd_  
+_{cond} op Vs Vd_  
+_{cond} op Rs Vd_  
+_{cond} op #imm16 Vd_  
 
 **where:**  
 * op: MVD or MVU    
@@ -53,7 +53,7 @@ This instruction is a no-op if the source is a float.
 
 ##SEQ Instruction
 ###Syntax
-_op{cond} Vd_  
+_{cond} op Vd_  
 
 **where:**  
 * op: SEQ
@@ -73,8 +73,8 @@ Fill all registers in Vs with a sequence from 0 to 63, such that X[0] will be gi
 
 ##RVE Instruction
 ###Syntax
-_op{cond} Vs \#imm6 rd_  
-_op{cond} Vs rs rd_  
+_{cond} op Vs \#imm6 rd_  
+_{cond} op Vs rs rd_  
 
 **where:**
 * op: RVE
@@ -97,8 +97,8 @@ This instruction is a no-op if rs is a float.
 
 ##WVE Instruction
 ###Syntax
-_op{cond} rs Vd \#imm6_  
-_op{cond} rs Vd rd_  
+_{cond} op rs Vd \#imm6_  
+_{cond} op rs Vd rd_  
 
 **where:**
 * op: WVE
