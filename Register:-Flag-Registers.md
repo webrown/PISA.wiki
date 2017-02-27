@@ -12,8 +12,8 @@ The first 16 bits of FLAG0 will store the status change of any operation that do
  
     CPY #0x0001 R5 ; copy 1 to register #5
     CMP #0X0001 R5 ; compare the value stored in register 5 with 1.
-    BNE NOTGOINGHERE
-    BEQ GOINGHERE
+    NE B NOTGOINGHERE
+    EQ B GOINGHERE
 
 In above code, eq bit of the first half of FLAG0 will be set to 1.  The other eq flags will not be changed.
 
@@ -24,16 +24,17 @@ All flag registers will store the status change of any operation that involve ve
 
     CPY #0x0001 V0 ; copy 1 to all registers in vector line 0.
     CMP #0X0001 V0 ; compare every registers in vector line 0 with 1.
+
 In above code, eq bit of all flag registers will be set to 1.
 
 ##Using Flags
-Every instruction has a condition field that contains a flag condition code.  The instruction will be skipped if the appropriate flag bit is not 1.  In assembly, you can specify this by adding the correct suffix to your command.  If no suffix is listed, the suffix is assumed to be AL.  AL flags are always 1.
+Every instruction has a condition field that contains a flag condition code.  The instruction will be skipped if the appropriate flag bit is not 1.  In assembly, you can specify this by putting the proper flag name before an instruction.  If no flag name is listed, the flag name is assumed to be AL.  AL flags are always 1.
 
 For many instructions, an S suffix is needed to allow the instruction to change the flags.
 
 ###Example:
-    CPY   0x0 V0 ; Fill vector A with 0s
-    CPYLT 0x1 V0 ; Set vector 0 to 1 wherever the less than flag is set to 1.  Now you have the flag vector!
+    CPY   0x0 V0  ; Fill vector A with 0s
+    LT CPY 0x1 V0 ; Set vector 0 to 1 wherever the less than flag is set to 1.  Now you have the flag vector!
 
 
 ##Conditional Codes
