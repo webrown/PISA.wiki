@@ -2,13 +2,15 @@
 ##B and BL Instructions
 ###Syntax
 _{cond} op Rd_  
+
 _{cond} op label_ 
+
 _{cond} op \#immd22_ 
 
 **where:**  
 * op: B or BL
- + B : Branch
- + BL : Branch and Link
+ + B : Branch (only accepts label and immediate)
+ + BL : Branch and Link (only accepts register)
 * cond: an optional condition  
 * Rd: destination register
 * \#immd: immediate with 22 bits
