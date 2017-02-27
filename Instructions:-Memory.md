@@ -2,10 +2,10 @@
 #Memory Instructions
 ##CPY Instruction
 ###Syntax
-_op{cond} \#imm12 rd_  
-_op{cond} rs rd_  
-_op{cond} Vs Vd_  
-_op{cond} rs Vd_  
+_{cond} op \#imm12 rd_  
+_{cond} op rs rd_  
+_{cond} op Vs Vd_  
+_{cond} op rs Vd_  
 
 **where:**
 * op: CPY
@@ -32,8 +32,8 @@ None, you can even use this instruction to move the contents of a floating point
 
 ##LOD Instruction
 ###Syntax
-_op{cond} rs rd_  
-_op{cond} rs Vd_  
+_{cond} op rs rd_  
+_{cond} op rs Vd_  
 
 **where:**
 * op: LOD
@@ -58,8 +58,8 @@ This instruction is a no-op if the source is a float.
 
 ##STO Instruction
 ###Syntax
-_op{cond} rs rd_  
-_op{cond} Vs rd_  
+_{cond} op rs rd_  
+_{cond} op Vs rd_  
 
 **where:**
 * op: STO
