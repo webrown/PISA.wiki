@@ -23,11 +23,11 @@ Big Endian.
 
 **Total number of registers**  
 564 registers (Check Register section)   
-* 20 Scalar Registers
+* 24 Scalar Registers
  * 4 Integer Return Registers
- * 4 Integer General Register
+ * 6 Integer General Register
  * 4 Floating Return Registers
- * 4 Floating General Register
+ * 6 Floating General Register
  * 4 Special Registers (Integer Registers)
 
 * 8 64-Word Vector Registers
