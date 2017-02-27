@@ -23,15 +23,16 @@ Vector can be represented as following:
 ##Instruction
 Instruction has to be either all upper case letters or lower case letters.  
 Instruction has to be at the start of a line.  
-Instruction can have conditional keywords(see Flag Register) immediately after the last letter of the instruction.  
-Some instructions have two ways of writing them.
-Most instruction as following syntax: INSTRUCTION{CONDITION} op1 op2  
+Instruction can have conditional keywords(see Flag Register) before them to make them conditional instructions.  
+Some instructions have two ways of writing them.  If no condition is present, the instruction will happen unconditionally.
+Most instruction as following syntax: {Conditional} INSTRUCTION{S} op1 op2  
 If an instruction allows the S suffix, that means that the instruction will only modify the flags if the S suffix is used.
 
 ###Examples:
-    ADDLE V1 V2 ;is an instruction
-    addle V1 V2 ;is an instruction
-    addLE V1 V2 ;is not an instruction
+    LE ADD V1 V2 ;is an instruction
+    le add V1 V2 ;is an instruction
+    LE add V1 V2 ;is an instruction
+    lE aDd V1 V2 ;is not an instruction
 
 ##Label
 Any label has to be composed of only letters and _ and end with ":". 
@@ -46,8 +47,8 @@ Label has to be at the start of a line.
 
 
 ##Comment
-Any line of instruction can be commented by adding ";". Any strings after ";" will be considered as a comment
+Any line can be commented by adding ";". Any string after ";" will be considered as a comment
 ###Example:
     ; This is a comment
-    ADD R1 R2 ; is not a comment
-    ; ADD R1 R2 is a comment
+    ADD R1 R2 ; ADD R1 R2 is a comment, but this string is not...
+    ; ADD R1 R2 is a comment, this line will do nothing.
