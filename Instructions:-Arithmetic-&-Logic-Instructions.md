@@ -1,11 +1,11 @@
 #Arithmetic Instructions 
 ##ADD(+) and SUB(-) Instructions
 ###Syntax
-_op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm16 Rd_  
-_op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm16 Vd_  
-_op{S}{cond} Vs Vd_  
+_{cond} op{S} Rs Rd_  
+_{cond} op{S} #imm16 Rd_  
+_{cond} op{S} Rs Vd_  
+_{cond} op{S} #imm16 Vd_  
+_{cond} op{S} Vs Vd_  
 
 **where:**  
 * op: ADD(+) or SUB(-)
@@ -30,8 +30,8 @@ It will set group E, C, S and O.
 
 ##ADC(++) and SBC(--) Instructions
 ###Syntax
-_op{S}{cond} Rd1 Rd2_   
-_op{S}{cond} Vd1 Vd2_  
+_{cond} op{S} Rd1 Rd2_   
+_{cond} op{S} Vd1 Vd2_  
 
 **where:**  
 * op: ADC(++) or SBC(--)
@@ -57,11 +57,11 @@ It will set group E, C, S and O.
 
 ##MUL, DIV and MOD Instructions
 ###Syntax
-_op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm16 Rd_  
-_op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm16 Vd_  
-_op{S}{cond} Vs Vd_  
+_{cond} op{S} Rs Rd_  
+_{cond} op{S} #imm16 Rd_  
+_{cond} op{S} Rs Vd_  
+_{cond} op{S} #imm16 Vd_  
+_{cond} op{S} Vs Vd_  
 
 **where:**  
 * op: MUL, DIV or MOD  
@@ -87,8 +87,8 @@ It will set group E, C, S, O, and D.
 
 ##LMUL or LDIV Instructions
 ###Syntax
-_op{S}{cond} Rd1 Rd2_  
-_op{S}{cond} Vd1 Vd2_  
+_{cond} op{S} Rd1 Rd2_  
+_{cond} op{S} Vd1 Vd2_  
 
 **where:**  
 * op: LMUL or LDIV    
@@ -118,11 +118,11 @@ It will set group C, S, O, and D.
 #Shift Instructions 
 ##LSR, LSL, ASL and ASR Instructions
 ###Syntax
-_op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm16 Rd_  
-_op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm16 Vd_  
-_op{S}{cond} Vs Vd_  
+_{cond} op{S} Rs Rd_  
+_{cond} op{S} #imm16 Rd_  
+_{cond} op{S} Rs Vd_  
+_{cond} op{S} #imm16 Vd_  
+_{cond} op{S} Vs Vd_  
 
 **where:**  
 * op: ASR, LSR, LSL or ASL
@@ -157,11 +157,11 @@ It will set group S, and O.
 #Bitwise Instructions 
 ##AND, OR, XOR, NAND or NOR Instructions
 ###Syntax
-_op{S}{cond} Rs Rd_  
-_op{S}{cond} #imm16 Rd_  
-_op{S}{cond} Rs Vd_  
-_op{S}{cond} #imm16 Vd_  
-_op{S}{cond} Vs Vd_  
+_{cond} op{S} Rs Rd_  
+_{cond} op{S} #imm16 Rd_  
+_{cond} op{S} Rs Vd_  
+_{cond} op{S} #imm16 Vd_  
+_{cond} op{S} Vs Vd_  
 
 **where:**  
 * op: AND, OR, XOR, NAND or NOR
@@ -191,9 +191,9 @@ It will set group E and S.
 
 ##NOT Instructions
 ###Syntax
-_op{S}{cond} Rs Rd_   
-_op{S}{cond} Rs Vd_  
-_op{S}{cond} Vs Vd_  
+_{cond} op{S} Rs Rd_   
+_{cond} op{S} Rs Vd_  
+_{cond} op{S} Vs Vd_  
 
 **where:**  
 * op: NOT
