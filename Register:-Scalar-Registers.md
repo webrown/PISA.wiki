@@ -8,10 +8,10 @@ It is possible to represents any general register with RX form, where X equals t
     R4 ; represents integer register.
 
 However, for the following registers, it is recommended to use their alias names:
- - Link register (R16 = LR)
- - Stack register (R17 = SP)
- - Base register (R18 = BP)
- - Program counter  (R19 = PC)
+ - Link register (R20 = LR)
+ - Stack register (R21 = SP)
+ - Base register (R22 = BP)
+ - Program counter  (R23 = PC)
 
 Code Examples:
 
