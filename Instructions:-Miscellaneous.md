@@ -73,8 +73,8 @@ Fill all registers in Vs with a sequence from 0 to 63, such that X[0] will be gi
 
 ##RVE Instruction
 ###Syntax
-_{cond} op Vs \#imm6 rd_  
-_{cond} op Vs rs rd_  
+_{cond} op Vs \#imm6 rs_  
+_{cond} op Vs rs rs_  
 
 **where:**
 * op: RVE
@@ -97,8 +97,8 @@ This instruction is a no-op if rs is a float.
 
 ##WVE Instruction
 ###Syntax
-_{cond} op rs Vd \#imm6_  
-_{cond} op rs Vd rd_  
+_{cond} op rs \#imm6 Vd_  
+_{cond} op rs rd Vd_  
 
 **where:**
 * op: WVE
