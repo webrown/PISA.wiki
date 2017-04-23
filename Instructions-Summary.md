@@ -1,11 +1,16 @@
 # Instruction Summary
-PISA is loosely based on the ARM ISA.  There are many similar commands between these two.
+PISA is loosely based on the ARM ISA.  There are many similar commands between these two.  
+
+WANRING:  
+-Symbol format is currently unimplemented.  
+-Any S instruction(ADDS, MULS...) is not implemented.  
 
 Group|Instruction | Symbol| #Operands  | Opcode
 -----|------------|------ |-------|----------
 Cond.| B| NONE |1| 000000
 Cond.| BL| NONE |1| 000001
-Cond.|CMP| ==|2| 000010
+NOP. | NOP |NONE | ?| 000010
+Cond.|CMP| ==|2| 000011
 Memory|CPY| = |2|000100
 Memory|LOD| ->|2|000101
 Memory|STO| <-|2|000110
