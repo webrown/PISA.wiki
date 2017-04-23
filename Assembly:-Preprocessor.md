@@ -1,4 +1,5 @@
 # Preprocessor
+(Preprocessor can be either lowercase or uppercase, but fo documentation purposes, we will only use UPPERCASE format.)
 
 ### #MERGE  
 Format: #MERGE _filename_  
@@ -42,20 +43,21 @@ Format: #DATA
 
 ### #ALIAS  
 Format: #ALIAS _aliasname_ _regname_  
-: Assign different name to a register
+: Assign different name to a register or immediate
 
     #ALIAS F0 R10
     #ALIAS VF3 R31
 
--Each register can have multiple aliases.  
--Each alias can only point on register.(To assign same alias for two different variable, use #UNALIAS first.)  
+-Each register or immediate can have multiple aliases.  
+-Each alias can only point to one immediate or register.  
+-(To assign same alias for two different variable, use #UNALIAS first.)  
   
 ### #UNALIAS  
 Format: #UNALIAS _aliasname_
 : Remove aliased name 
 
-### #STARTMACRO  
-Format: #STARTMACRO  
+### #DEFINEMACRO  
+Format: #DEFINEMACRO  
 : start declaring macro  
 
 ### #ENDMACRO  
