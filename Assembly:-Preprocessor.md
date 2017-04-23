@@ -26,12 +26,42 @@ Format: #DATA
       1 2 3 4 5 6 ; this will directly place 1, 2, 3, 4, 5, 6 in memory.  
 
 -Value can be in many different formats:  
-* Binary (#0b at the beginning)  
-* Decimal (Default)  
-* Hexadecimal (#0x at the beginning)  
-* Negative (- at the beginning)  
-* float (f at the end)  
+* Binary (#0b at the beginning) : range[0-2^32-1]
+* Decimal (Default) : range[0-2^32-1]
+* Hexadecimal (#0x at the beginning) : range[0-2^32-1]
+* Negative (- at the beginning) : range[-2^31 - 2^32-1]
+* float (f at the end)  : range[32 bit float range]
+
+    #0b10101 ; binary format  
+    1234     ; natural format  
+    #0xDEAD  ; hexadecimal format  
+    -4       ; negative number format  
+    1.24     ; float format  
+
+-Any instruction after #DATA will cause error  
+
 ### #ALIAS  
+Format: #ALIAS _aliasname_ _regname_  
+: Assign different name to a register
+
+    #ALIAS F0 R10
+    #ALIAS VF3 R31
+
+-Each register can have multiple aliases.  
+-Each alias can only point on register.(To assign same alias for two different variable, use #UNALIAS first.)  
+  
 ### #UNALIAS  
+Format: #UNALIAS _aliasname_
+: Remove aliased name 
+
 ### #STARTMACRO  
+Format: #STARTMACRO  
+: start declaring macro  
+
 ### #ENDMACRO  
+Format: #ENDMACRO  
+: finish declaring macro
+
+-If macro declaration is not ended until EOF, assembler will complain. 
+
+
