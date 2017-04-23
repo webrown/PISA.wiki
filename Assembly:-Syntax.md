@@ -50,3 +50,24 @@ Any line can be commented by adding ";". Any string after ";" will be considered
     ; This is a comment
     ADD R1 R2 ; ADD R1 R2 is a comment, but this string is not...
     ; ADD R1 R2 is a comment, this line will do nothing.
+
+## Macro
+Macro can be declared by using #DEFINEMACRO and #ENDMACRO (Check Assembler: Preprocessor)  
+The first line of macro need to be a header of following form:  
+_MACRONAME_ _v1_ _v2_ _v3_ ...
+
+_MACRONAME_ : name of the macro.  
+_v1_ _v2_ _v3_ : variables to be replaced with in code.
+
+After first line of macro, user can add the body of the macro.  
+Varialbes can be anything: register names, instruction or even conditional flags.  
+Due to the technical difficulty, user can only use non-macro instruction in macro.  
+
+### Example:
+    #definemacro ; start macro declaration
+    MOV $1 $2 ; MOV is the name of the macro, $1 and $2 are variables name that will be replaced later.
+    CPY $1 $2 ; body of the macro. In here, we $1 and $2 will be replaced later.
+    #endmacro ;end macro declaration
+    
+    MOV R1 R2 ; copy the value of R1 to R2.
+
