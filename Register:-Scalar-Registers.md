@@ -33,11 +33,14 @@ Code Examples:
   - Not recommended to put integer values in here.
 * R20 (=LR) : Link register (integer register)
   - This will store address to caller. 
-  - It is not advised to change this value manually. (See BL)
+  - BL modifies this register.
 * R21 (=SP) : Stack Pointer (integer register)
   - Pointer to current stack value.
 * R22 (=BP) : Base Pointer (integer register)
   - Pointer to current base pointer.
 * R23 (=PC) : Program Counter (integer register)
   - Pointer to current address of the program.
-  - It is not advised to change this value manually. (See B or BL).
+  - Will automatically increment through instructions.
+  - B and BL modify this register.
+
+
