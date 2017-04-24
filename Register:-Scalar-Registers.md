@@ -1,8 +1,8 @@
-##Scalar Registers
+## Scalar Registers
 These registers will be used to support normal operations of other architecture.
 For details, please read Composition section of this article.
 
-##Name Convention
+## Name Convention
 It is possible to represents any general register with RX form, where X equals to any integer inclusively between 0 to 23. 
 
     R4 ; represents integer register.
@@ -18,7 +18,7 @@ Code Examples:
     LR ; link register
     PC ; program counter
 
-##Composition
+## Composition
 * R0-R3 (=RI0-3) : integer argument/return registers(x4)
   - By convention, arguments/return values of subroutine will be stored in this.
   - First argument/return values will be stored in R0, and so on...
