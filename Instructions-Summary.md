@@ -3,7 +3,7 @@ PISA is loosely based on the ARM ISA.  There are many similar commands between t
 
 WANRING:  
 -Symbol format is currently unimplemented.  
--Any S instruction(ADDS, MULS...) is not implemented.  
+-Any S instruction(ADDS, MULS...) is removed.
 
 Group|Instruction | Symbol| #Operands  | Opcode
 -----|------------|------ |-------|----------
@@ -66,15 +66,16 @@ Casting |TOF | f | 2| 111101
 ## Machine Code
 ![](http://people.umass.edu/youngkyunlee/pic3.png)  
 
-###Notation:
-Condition: flags that will decide whether the instruction will be processed in runtime.(Ex. LE, GT, NZ).
-Opcode: see above.
-L: the type of operand. If L = 0, then the type of operand is 16 bits immediate. If L = 1, the type will be either vector line or register.
-Operand #1: Depending on context, operand #1 can be either register, 16 bits immediate, or vector line.
-Operand #2: Operand #2 is either register or a vectorline.
+### Notation:
+* Condition: flags that will decide whether the instruction will be processed in runtime.(Ex. LE, GT, NZ).
+* Opcode: see above.
+* S: removed.  This is just another Opcode bit now.
+* L: the type of operand. If L = 0, then the type of operand is 16 bits immediate. If L = 1, the type will be either vector line or register.
+* Operand #1: Depending on context, operand #1 can be either register, 16 bits immediate, or vector line.
+* Operand #2: Operand #2 is either register or a vectorline.
 
-###Register:
+### Register:
 Registers are encoded by their index. For example, R6 would be represented as 00110 in machine code.  Vector indexes come in the order V0, V1, V2, V3, V4, V5, V6, and V7 after the scalar registers.  Note that different behavior occurs when performing operations with vector registers as arguments. Immediate values are stored directly in the instruction (Check Operand #1).
 
-###Instruction type:
+### Instruction type:
 The behavior of most instructions will be decided based on the registers involved.  For example, addition is scalar when the parameters are R2 and R3 and addition is vector when the parameters are V1 and V2.  Many instructions become no-ops if an unexpected register is used as a parameter.  This is described on an instruction-by-instruction basis.
