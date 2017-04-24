@@ -124,7 +124,7 @@ This instruction is a no-op if rd is a float.
 
 
 
-# Reduction Instructions 
+# Reduction Instructions (DEPRECATED)
 ## MOE and SOE Instructions
 ### Syntax
 _op{S}{cond} Vs Rd_  
