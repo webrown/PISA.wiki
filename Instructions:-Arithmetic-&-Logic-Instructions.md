@@ -21,7 +21,6 @@ _{cond} op{S} Vs Vd_
 Add or subtract source from destination and save to destination. 
 ### Restrictions  
 ### Condition Flags  
-It will set group E, C, S and O.
 ### Examples
     ADD R1 R2  ; R2 = R1 + R2
     + R1 R2    ; R2 = R1 + R2
@@ -49,6 +48,7 @@ The purpose of this operation is to more elegantly support addition greater than
 This instruction is a no-op if the source or destination is a float and the other is an integer.
 ### Condition Flags  
 It will set group E, C, S and O.
+### Condition Flags  
 ### Examples
     ADC R1 R2   ; R1:R2 = R1 + R2
     + V1 V2     ; for i in range(0, 64): R1i: R2i = R2i + R1i
@@ -77,10 +77,17 @@ _{cond} op{S} Vs Vd_
 Multiply, divide or modulo source from destination and save to destination.  
 For MUL and DIV, only last 32 bits will be saved. (If you want to save it as 64 bits, use LDIV or LMUL)
 
+DIV by 0 for integers will either result in the largest positive integer, the least negative integer, or 0 depending on the sign of the numerator.  DIV by 0 for floats will either result in positive infinity, negative infinity, or 0 depending on the sign of the numerator.  
+
+MOD by 0 for integers will produce -1.  
+
+It is strongly advised that assembly code explicitly checks for DIV/MOD by 0 rather than depending on the DIV/MOD by 0 functionality.
+
 ### Restrictions  
 This instruction is a no-op if the source or destination is a float and the other is an integer.
-### Condition Flags  
-It will set group E, C, S, O, and D. 
+
+MOD will become a no-op when operating on floating registers no matter what.
+
 ### Examples
     SEQ V0     ; V0 is [0,1,2,3,4...63]
     MOD 0x2 V0 ; V0 is now [0,1,0,1,0,1...]
@@ -102,11 +109,10 @@ _{cond} op{S} Vd1 Vd2_
 ### Operation
 Long Multiply destination1 from destination2 and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.  If the source and destination register are the same, it is simply set to 1.
 If you want to save it as 32 bits, use DIV or MUL.
- 
+
 ### Restrictions  
 This instruction is a no-op if the source or destination is a float.
 ### Condition Flags  
-It will set group C, S, O, and D.
 ### Examples
     SEQ V0 ; Store [0,1,2...63] in VA and VB
     SEQ V1
@@ -144,7 +150,6 @@ shift destination left or right by source and save to destination.
 ### Restrictions  
 This instruction is a no-op if the source or destination is a float.
 ### Condition Flags  
-It will set group S, and O.
 ### Examples
     CPY 0xFFFF R5 ; Fill lower 16 bits of R5 with 1s.
     CPY 0xFFFF R6
@@ -180,7 +185,7 @@ Bitwise operation(and, or, xor, nand, nor) source and destination and save to de
 This instruction is a no-op if the source or destination is a float.
   
 ### Condition Flags  
-It will set group E and S.
+
 ### Examples
     CPY 0x1 V0 ; V0 is [1,1,1,1,1...] (1 = 00000001)
     CPY 0x4 V1 ; V1 is [4,4,4,4,4...] (4 = 00000100)
