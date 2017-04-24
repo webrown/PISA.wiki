@@ -1,11 +1,11 @@
 # Flag Registers
-These registers will store the status of certain instructions. (To find out each instruction's change the status, read instruction's section).
+These registers will store the status of certain instructions. (To find out each instruction's change the status, read instruction's section).  
 These registers cannot be directly accessed.
 
 ## Name Conventions
 Every flag register can store the status for two registers, one with the first half of its bits and one with the second half.
   
-Within this document, FLAGX represents Xth flag register and this will store status information for 2Xth and 2X+1th vector registers.
+Within this document, FLAGX represents Xth flag register and this will store status information.  
 
 ## Scalar Operation
 The first 16 bits of FLAG0 will store the status change of any operation that doesn't involve vectors.
@@ -18,7 +18,7 @@ The first 16 bits of FLAG0 will store the status change of any operation that do
 In above code, eq bit of the first half of FLAG0 will be set to 1.  The other eq flags will not be changed.
 
 ## Vector Operation
-One flag register will contain the status information for two vector registers in one operation. The first 16 bits of flag register will store the status information of of one vector, and other 16 bits will store the status information of another vector. More precisely, the result of an operation involving V0[X] and V1[X] will be stored in FLAG(floor(X/2))
+One flag register will contain the status information for two vector registers in one operation. The first 16 bits of flag register will store the status information of of one vector, and other 16 bits will store the status information of another vector. More precisely, the result of an operation involving V0[X] and V1[X] will be stored in FLAGX
 
 All flag registers will store the status change of any operation that involve vectors, if the operations change the status. 
 
