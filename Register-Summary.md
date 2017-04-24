@@ -3,14 +3,15 @@
 * There are only 32 accessible register names.
 * Every scalar register or vector element contains 32 bits of data.  32 bits is 1 word.
 * Every register is either floating point or integer.  Instructions sometimes become no-ops depending on the types of their registers.
-* Compositions
- + 24 Scalar Registers
-   * This includes 8 return registers and 12 general registers.
-   * This also includes link register, stack pointer,base pointer and program counter.
- + 8 Vector registers
-   * Each vector register contains 64 words
- + 65 Flag registers
-   * For each register, 16 bits will used to store the status of corresponding register in vector.
-   * Each register in a vector will have corresponding flag register.
-   * There is one scalar flag register to contain the flag information for scalar computations
-     * You cannot read or write to flag registers directly (see RVE and WVE Miscellaneous Instructions)
+* Composition
+  * 24 Scalar Registers
+    * This includes 8 return registers and 12 general registers.
+    * This also includes link register, stack pointer,base pointer and program counter.
+  * 8 Vector registers
+    * Each vector register contains 64 words
+    * You cannot read or write to vector registers directly (see RVE and WVE Miscellaneous Instructions)
+
+  * 65 Flag registers
+    * For each register, 16 bits will used to store the status of corresponding register in vector.
+    * Each register in a vector will have corresponding flag register.
+    * There is one scalar flag register to contain the flag information for scalar computations
