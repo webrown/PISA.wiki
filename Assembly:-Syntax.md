@@ -61,7 +61,7 @@ _v1_ _v2_ _v3_ : variables to be replaced with in code.
 
 After first line of macro, user can add the body of the macro.  
 Varialbes can be anything: register names, instruction or even conditional flags.  
-Due to the technical difficulty, user can only use non-macro instruction in macro.  
+Users can only use non-macro instructions in macros.  
 
 ### Example:
     #definemacro ; start macro declaration
