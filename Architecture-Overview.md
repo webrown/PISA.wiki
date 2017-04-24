@@ -5,7 +5,7 @@ The PISA Pipeline contains 5 stages:
 * Decode (DE)
 * Execute (EX)
 * Memory Access (MA)
-* Write Back (WB).
+* Write Back (WB)
 
 The last three stages have 65 separate paths.  One path is called the Single Data Path (SDP).  The other 64 are the Multiple Data Paths (MDP).  Generally, non-vector instructions are handled by the SDP and vector instructions are handled by the MDP.  When doing long sequences of non-vector instructions, the MDP can be deactivated to save power.  Otherwise, all 65 paths advance in lockstep with each other.  This means that scalar and vector operations behave as though they are in one pipeline.
 
