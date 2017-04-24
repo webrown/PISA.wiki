@@ -18,7 +18,7 @@ Gets an instruction from memory.  This instruction will be in machine code.  The
 Interpret each instruction and expand it into control values.  The way to interpret instructions is described in the Instruction Summary section.  Decode will decide if the instruction will use the SDP or the MDP.  This stage also has a counter to keep track of the number of cycles that have passed since it has seen a vector operation.  This is used to decide if multiple paths need to be turned on at this time.
 
 ## Execute
-Responsible for basic arithmetic and logical operations.  Implemented as 64 ALUs in parallel.
+Responsible for basic arithmetic and logical operations.  Implemented as 65 ALUs in parallel.
 
 ## Memory Access
 Reads or writes to program's variable data.  Note that under the hood, longer Execute-intensive, non-memory related operations may be completed in this stage.
