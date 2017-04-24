@@ -24,7 +24,7 @@ Vector can be represented as following:
 Instruction has to be at either the start of a line or after conditional keywords. (check Flag Register)  
 Instruction can have conditional keywords(see Flag Register) before them to make them conditional instructions.  
 If no condition is present, the instruction will happen unconditionally. In other words, their conditional flag will be set to "AL"  
-Most instruction as following syntax: {Conditional} INSTRUCTION{S} op1 op2  
+Most instruction use this syntax: {Conditional} INSTRUCTION{S} op1 op2  
 ~~If an instruction allows the S suffix, that means that the instruction will only modify the flags if the S suffix is used.~~ (Not implemented)  
 
 ### Examples:
