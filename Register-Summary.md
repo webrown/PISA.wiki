@@ -13,5 +13,8 @@
 
   * 65 Flag registers
     * For each register, 16 bits will used to store the status of corresponding register in vector.
-    * Each register in a vector will have corresponding flag register.
+    * Each word in a vector will have corresponding flag register.
     * There is one scalar flag register to contain the flag information for scalar computations
+    * Flag registers cannot be directly read or written to
+    * For the exception of STO and LOD, binary vector operations use the 64 vector flag registers and will apply the operation on a word only if their condition is met in the matching flag register.
+    * All other operations will be squashed unless their condition in the scalar flag register is met.
