@@ -1,5 +1,8 @@
 # Miscellaneous Instructions
-## ARR Instruction
+
+Several of these instructions have been removed.  This is because arranging elements within vectors seemed to be an operation that was too complicated to be utilized by a compiler.
+
+## ARR Instruction (removed)
 ### Syntax
 _{cond} op Vs Vd_
 
@@ -24,7 +27,7 @@ This instruction is a no-op if the source is a float.  Floating point indexes do
     ARR V2  V0  ; V0[0] is unchanged, V0[1] is replaced by whatever was in V0[2], and so on.
                 ; V0[32]-V0[63] are also unchanged, as V2[32]-V2[63] are greater than 63.
 
-## MVD and MVU Instructions
+## MVD and MVU Instructions (removed)
 ### Syntax
 _{cond} op Vs Vd_  
 _{cond} op Rs Vd_  
@@ -124,7 +127,7 @@ This instruction is a no-op if rd is a float.
 
 
 
-# Reduction Instructions (DEPRECATED)
+# Reduction Instructions
 ## MOE and SOE Instructions
 ### Syntax
 _op{S}{cond} Vs Rd_  
@@ -142,8 +145,7 @@ _op{S}{cond} Vs Rd_
 Adds/multiplies all elements in a vector and puts the result in the output register.
 ### Restrictions
 This instruction is a no-op if the source or destination is a float and the other is an integer.
-### Condition Flags  
-It will set group S, and O.
+### Condition Flags
 ### Examples
     CPY #0d1 V0 ; Copy 1s into all elements of V0.  Recall that there are 64 elements in V0.
     SOE V0 R2   ; R2 now has 64 in it.
