@@ -1,4 +1,4 @@
-##Vector Registers
+## Vector Registers
 There are four vector lines in this architecture. Each line contains 64 registers and they can be indexed by using SEQ.
 Individual elements of vectors can be read and modified using RVE and WVE, although these commands should be used sparsely.
 
