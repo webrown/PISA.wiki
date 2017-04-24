@@ -21,7 +21,7 @@ Interpret each instruction and expand it into control values.  The way to interp
 Responsible for basic arithmetic and logical operations.  Implemented as 65 ALUs in parallel.
 
 ## Memory Access
-Reads or writes to program's variable data.  Note that under the hood, longer Execute-intensive, non-memory related operations may be completed in this stage.
+Reads or writes to program's variable data.  Note that under the hood, longer Execute-intensive, non-memory related operations may be completed in this stage.  Our current pipeline simulator does not take advantage of this.
 
 ## Write Back
-Writes the data into the register file.  Instructions that permute vectors, such as ARR, ultimately happen here. 
+Writes the data into the register file.
