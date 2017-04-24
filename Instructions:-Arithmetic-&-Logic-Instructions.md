@@ -85,13 +85,13 @@ It will set group E, C, S, O, and D.
     SEQ V0     ; V0 is [0,1,2,3,4...63]
     MOD 0x2 V0 ; V0 is now [0,1,0,1,0,1...]
 
-## LMUL or LDIV Instructions
+## LMUL Instructions
 ### Syntax
 _{cond} op{S} Rd1 Rd2_  
 _{cond} op{S} Vd1 Vd2_  
 
 **where:**  
-* op: LMUL or LDIV    
+* op: LMUL    
 * S: an optional suffix  
 * cond: an optional condition  
 * Rd1: destination register1 
@@ -100,7 +100,7 @@ _{cond} op{S} Vd1 Vd2_
 * Vd2: destination vector2   
 
 ### Operation
-Long Multiply, long divide destination1 from destination2 and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.  If the source and destination register are the same, it is simply set to 1.
+Long Multiply destination1 from destination2 and save to first 32 bits of most significant bits to destination1 and save rest of bits to destination2.  If the source and destination register are the same, it is simply set to 1.
 If you want to save it as 32 bits, use DIV or MUL.
  
 ### Restrictions  
