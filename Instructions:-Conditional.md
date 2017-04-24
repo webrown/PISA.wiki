@@ -1,6 +1,6 @@
-#Conditional Instruction
-##B and BL Instructions
-###Syntax
+# Conditional Instruction
+## B and BL Instructions
+### Syntax
 _{cond} op Rd_  
 
 _{cond} op label_ 
@@ -16,7 +16,7 @@ _{cond} op \#immd22_
 * \#immd: immediate with 22 bits
 * label: PC address label
 
-###Operation
+### Operation
 Jump to PC address defined in destination register or PC address label.  
 BL operation copy the address of next PC to LR.  
 
@@ -24,15 +24,15 @@ You do not need to manually find the instruction line number you want to jump to
 
 B and BL instructions are frequently conditional.  For a listing of all condition flags that can be used, see Flag Registers.
 
-###Restrictions  
+### Restrictions  
 Keep the instruction addresses within the proper range.
 Range:
 * B with Rd: 0-4G
 * B with label: 0-4M
 
-###Condition Flags  
+### Condition Flags  
 
-###Examples
+### Examples
     BL MYFUNCTION    ; Want to call MYFUNCTION 3 times
     BL MYFUNCTION    ; Each time we automatically store our PC value to LR
     BL MYFUNCTION    ; This lets us follow that value back upon returning.
@@ -45,9 +45,9 @@ Range:
     B LR             ; Return
 
     
-#Compare Instruction
-##CMP Instruction
-###Syntax
+# Compare Instruction
+## CMP Instruction
+### Syntax
 _{cond} op Rs1 Rs2_  
 _{cond} op #imm16 Rs1_  
 _{cond} op Rs1 Vs1_  
@@ -64,15 +64,15 @@ _{cond} op Vs1 Vs2_
 * Vs2: destination vector 2
 * \#imm16: immediate with 12 bits  
 
-###Operation
+### Operation
 Compare source and destination and change the status flag accordingly.
 
-###Restrictions  
+### Restrictions  
 This instruction is a no-op if the source or destination is a float and the other is an integer.
 
-###Condition Flags  
+### Condition Flags  
 It will set group E.
-###Examples
+### Examples
     CPY 0x0 R4        ; R4 starts at 0
     FORLOOPSTART:     ; This is the line we want to jump back to.
     ADD 0x1 R4        ; Add 1 to R4
