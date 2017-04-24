@@ -27,7 +27,7 @@ B and BL instructions are frequently conditional.  For a listing of all conditio
 ### Restrictions  
 Keep the instruction addresses within the proper range.
 Range:
-* B with Rd: 0-4G
+* B with Rd: 0-2^32
 * B with label: 0-4M
 
 ### Condition Flags  
