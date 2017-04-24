@@ -1,27 +1,27 @@
 # Preprocessor
-(Preprocessor can be either lowercase or uppercase, but fo documentation purposes, we will only use UPPERCASE format.)
+(Preprocessor commands can be either lowercase or uppercase, but for documentation purposes, we will only use UPPERCASE format.)
 
 ### #MERGE  
 Format: #MERGE _filename_  
 : merge _filename_ with the current document.  
 
--Unlike #IMPORT, #MERGE process the source code.  
+-Unlike #IMPORT, #MERGE processes the source code.  
 -Assembler will immediately start to process the _filename_ after the line #MERGE is declared.  
--_filename_ name has to all LOWERCASE.  
+-_filename_ has to be all LOWERCASE.  
 -#MERGE assumes that _filename_ is in same directory as the file that is getting assembled.  
 
 
 ### #IMPORT (Not implemented)  
 Format: #IMPORT _filename_
 : Link _filename_ with the current document.  
--Unlike #MERGE, #IMPORT process the assembled code.  
+-Unlike #MERGE, #IMPORT processes the assembled code.  
 -Assembler will immediately start to process the _filename_ after the line #MERGE is declared.  
--_filename_ name has to all LOWERCASE.  
+-_filename_ has to be all LOWERCASE.  
 -#IMPORT assumes that _filename_ is in same directory as the file that is getting assembled.  
 
 ### #DATA  
 Format: #DATA  
-: Any value, except comment, proceed after #DATA header will considered as data.  
+: Any values, except comments, after a #DATA header will be considered data.  
 
       #DATA   
       1 2 3 4 5 6 ; this will directly place 1, 2, 3, 4, 5, 6 in memory.  
@@ -64,6 +64,6 @@ Format: #DEFINEMACRO
 Format: #ENDMACRO  
 : finish declaring macro
 
--If macro declaration is not ended until EOF, assembler will complain. 
+-If a macro declaration is not ended until EOF, the assembler will complain. 
 
 
