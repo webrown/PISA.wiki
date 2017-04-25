@@ -42,3 +42,9 @@ Each addressing space will refer a distinct word(=32 bit)
  * 64 instructions (Check Instruction section)
    -Some are not implemented
 
+**Running**
+  * Download QT 5.6.2
+  * Clone this epic repository
+  * cd to the repository
+  * Run ./updateQ
+  * Run ./run
